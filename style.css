@@ -46,6 +46,8 @@
     .grid > .card { grid-column: span 4; }
     .grid > .card.quarter { grid-column: span 3; }
     .grid > .card.wide { grid-column: 1 / -1; }
+    .grid > .card.half { grid-column: span 6; }
+    .grid > .card.third { grid-column: span 4; }
   }
   .card {
     background: var(--card); border: 1px solid var(--rule); border-radius: 4px;
@@ -104,3 +106,5 @@
   .gallery figcaption:empty { display: none; }
   .gallery:empty + .no-photos { display: block; }
   .no-photos { display: none; color: var(--dim); font-family: var(--mono); font-size: 13px; }
+
+  .section-intro { color: var(--dim); margin: -6px 0 18px; max-width: 760px; }

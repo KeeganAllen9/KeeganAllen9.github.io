@@ -24,19 +24,13 @@
 
   <div class="article">
 
-  <p>I am a member of the electrical and software team for Colorado School of Mines Formula SAE, where I have worked on several separate projects.</p>
+  <p>I built our live telemetry system end to end, covering both the car and the receiving side.</p>
 
-  <h2>Live telemetry</h2>
-  <p>I built our live telemetry system end to end, covering both the car and the receiving side. On the car, the STM-based boards publish their data on the CAN bus, and a Teensy collects it and transmits it over an XBee radio. On the receiving end, a second XBee feeds a Raspberry Pi, which decodes the data using the car's DBC file and processes it.</p>
+  <h2>On the car</h2>
+  <p>The STM-based boards on the car publish their data on the CAN bus. A Teensy collects that data and transmits it over an XBee radio.</p>
 
-  <h2>CAN data compression</h2>
-  <p>As a separate project, I worked on compressing data from the car's CAN bus.</p>
-
-  <h2>Autonomous timing gates</h2>
-  <p>I lead a team of three developing the software for our autonomous timing gates.</p>
-
-  <h2>Harnesses and PCBs</h2>
-  <p>I also build wiring harnesses and design custom PCBs in Altium for the car.</p>
+  <h2>Receiving side</h2>
+  <p>On the receiving end, a second XBee feeds a Raspberry Pi, which decodes the data using the car's DBC file and processes it.</p>
 
   <div class="stack">Teensy / XBee / CAN / Raspberry Pi / DBC</div>
   </div>
@@ -63,7 +57,7 @@
   <script>window.addEventListener("load",()=>document.querySelectorAll(".photos").forEach(s=>{if(!s.querySelector("figure"))s.remove()}))</script>
 
   <footer>
-    <span>Outside of engineering, I play electric and acoustic guitar, viola, and electric violin.</span>
+    <span>Outside of engineering I play electric and acoustic guitar, viola and electric violin.</span>
     <span class="small">&copy; 2026 Keegan Allen</span>
   </footer>
 

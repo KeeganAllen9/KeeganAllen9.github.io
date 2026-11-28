@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precharge controller | Keegan Allen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="page">
+
+  <a class="back" href="../index.html">&larr; Keegan Allen</a>
+
+  <div class="proj-head">
+    <h1>Precharge controller</h1>
+    <div class="line"></div>
+    <div class="meta">Formula SAE &middot; in progress</div>
+  </div>
+
+  <img class="cover" src="../images/precharge/cover.jpg" alt="Precharge controller" onerror="this.remove()">
+
+  <div class="article">
+
+  <p>Before the main contactor on an electric car can close, the tractive system has to be charged up to the battery's voltage through a resistor, otherwise the inrush current could damage components. I wrote the firmware for the controller that manages this process, running on an STM32F042.</p>
+
+  <h2>How it works</h2>
+  <p>The controller is built as a state machine that moves from idle to charging to charged, with a latched error state. Three voltages (the shutdown circuit, the battery, and the tractive system) are sampled continuously through the ADC using DMA. Once the shutdown circuit has been closed for a short settling time, the controller closes the precharge relay and starts tracking the charge.</p>
+
+  <h2>Checking the charge curve</h2>
+  <p>While charging, the tractive voltage is compared against upper and lower bounds built from the expected RC time constant (1.1 k&Omega; and 560 &micro;F, about 0.62 s), with a tolerance on the time constant and a voltage margin on both sides. If the voltage rises too fast, falls behind the curve, or takes longer than the timeout, the charge is aborted. Once the tractive voltage reaches 95% of the battery voltage, the main contactor closes, and the precharge relay stays closed for a short overlap before opening, so faults are still monitored during the handover.</p>
+
+  <h2>Fault handling</h2>
+  <p>The controller also monitors the shutdown circuit and the diagnostic lines from both the battery and tractive sides. Any fault opens both relays and records the reason, and the error stays latched until the shutdown circuit is opened. It also refuses to start a charge if the tractive bus has not discharged or the battery reading looks invalid.</p>
+
+  <h2>Status</h2>
+  <p>The firmware and pinout are implemented, and hardware testing is the next step.</p>
+
+  <div class="stack">STM32F042 / C / HAL / ADC with DMA</div>
+  </div>
+
+  <section class="photos">
+  <h2>Photos</h2>
+  <!-- Drop 01.jpg, 02.jpg ... 12.jpg into images/precharge/ and they show up here.
+       Write a caption inside the matching figcaption if you want one. -->
+  <div class="gallery">
+    <figure><a href="../images/precharge/01.jpg" target="_blank"><img src="../images/precharge/01.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/precharge/02.jpg" target="_blank"><img src="../images/precharge/02.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/precharge/03.jpg" target="_blank"><img src="../images/precharge/03.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/precharge/04.jpg" target="_blank"><img src="../images/precharge/04.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/precharge/05.jpg" target="_blank"><img src="../images/precharge/05.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/precharge/06.jpg" target="_blank"><img src="../images/precharge/06.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/precharge/07.jpg" target="_blank"><img src="../images/precharge/07.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/precharge/08.jpg" target="_blank"><img src="../images/precharge/08.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/precharge/09.jpg" target="_blank"><img src="../images/precharge/09.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/precharge/10.jpg" target="_blank"><img src="../images/precharge/10.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/precharge/11.jpg" target="_blank"><img src="../images/precharge/11.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/precharge/12.jpg" target="_blank"><img src="../images/precharge/12.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+  </div>
+  </section>
+  <script>window.addEventListener("load",()=>document.querySelectorAll(".photos").forEach(s=>{if(!s.querySelector("figure"))s.remove()}))</script>
+
+  <footer>
+    <span>Outside of engineering I play electric and acoustic guitar, viola and electric violin.</span>
+    <span class="small">&copy; 2026 Keegan Allen</span>
+  </footer>
+
+</div>
+</body>
+</html>

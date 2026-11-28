@@ -54,17 +54,6 @@
     </article>
 
     <article class="card wide">
-      <img src="images/fsae-telemetry/cover.jpg" alt="Formula SAE projects" onerror="this.remove()">
-      <div class="body">
-        <h3><a href="projects/fsae-telemetry.html">Formula SAE projects</a></h3>
-        <div class="meta">Colorado School of Mines</div>
-        <p>I work on the electrical and software side of our Formula SAE team. My main project is a full-stack live telemetry system, where STM-based boards on the car share data over CAN, a Teensy collects it and transmits it over an XBee radio, and a Raspberry Pi on the receiving end decodes it using the car's DBC file. I also lead the team developing our timing gate software, and worked on CAN data compression as a separate project.</p>
-        <div class="stack">Teensy / XBee / CAN / Raspberry Pi / DBC</div>
-        <div class="more">read more &rarr;</div>
-      </div>
-    </article>
-
-    <article class="card wide flip">
       <img src="images/local-ai/cover.jpg" alt="Local AI setup" onerror="this.remove()">
       <div class="body">
         <h3><a href="projects/local-ai.html">Local AI setup</a></h3>
@@ -121,6 +110,64 @@
 
   </div>
 
+  <h2>Formula SAE</h2>
+  <p class="section-intro">I am a member of the electrical and software team for Colorado School of Mines Formula SAE, which builds an electric race car.</p>
+  <div class="grid">
+
+    <article class="card half">
+      <img src="images/fsae-telemetry/cover.jpg" alt="Live telemetry" onerror="this.remove()">
+      <div class="body">
+        <h3><a href="projects/fsae-telemetry.html">Live telemetry</a></h3>
+        <div class="meta">Formula SAE</div>
+        <p>A full-stack live telemetry system for our car. STM-based boards on the car share data over CAN, a Teensy collects it and transmits it over an XBee radio, and a Raspberry Pi on the receiving end takes it in through a second XBee and decodes it using the car's DBC file.</p>
+        <div class="stack">Teensy / XBee / CAN / Raspberry Pi / DBC</div>
+        <div class="more">read more &rarr;</div>
+      </div>
+    </article>
+
+    <article class="card half">
+      <img src="images/precharge/cover.jpg" alt="Precharge controller" onerror="this.remove()">
+      <div class="body">
+        <h3><a href="projects/precharge.html">Precharge controller</a></h3>
+        <div class="meta">Formula SAE &middot; in progress</div>
+        <p>Firmware for the precharge controller on our electric car, running on an STM32F042. It charges the tractive system up to battery voltage before the main contactor closes, checking the voltage against the expected RC charging curve the whole way and opening both relays if anything falls outside it.</p>
+        <div class="stack">STM32F042 / C / HAL / ADC with DMA</div>
+        <div class="more">read more &rarr;</div>
+      </div>
+    </article>
+
+    <article class="card third">
+      <img src="images/timing-gates/cover.jpg" alt="Autonomous timing gates" onerror="this.remove()">
+      <div class="body">
+        <h3>Autonomous timing gates</h3>
+        <div class="meta">Formula SAE &middot; team lead</div>
+        <p>I lead a team of three developing the software for our autonomous timing gates.</p>
+        <div class="stack">software</div>
+      </div>
+    </article>
+
+    <article class="card third">
+      <img src="images/can-compression/cover.jpg" alt="CAN data compression" onerror="this.remove()">
+      <div class="body">
+        <h3>CAN data compression</h3>
+        <div class="meta">Formula SAE</div>
+        <p>A separate project focused on compressing data from the car's CAN bus.</p>
+        <div class="stack">CAN</div>
+      </div>
+    </article>
+
+    <article class="card third">
+      <img src="images/harnesses-pcbs/cover.jpg" alt="Harnesses and PCBs" onerror="this.remove()">
+      <div class="body">
+        <h3>Harnesses and PCBs</h3>
+        <div class="meta">Formula SAE</div>
+        <p>I build wiring harnesses for the car and design custom PCBs in Altium.</p>
+        <div class="stack">Altium / wiring harnesses</div>
+      </div>
+    </article>
+
+  </div>
+
   <h2>Experience</h2>
   <div class="jobs">
     <article class="card">
@@ -142,7 +189,7 @@
       <div class="body">
         <h3>Electrical and Software</h3>
         <div class="meta">Formula SAE, Colorado School of Mines &middot; Aug 2025 &ndash; present</div>
-        <p>Team lead for the autonomous timing gate software. Built the car's live telemetry system, worked on CAN data compression, and design wiring harnesses and custom PCBs in Altium.</p>
+        <p>Team lead for the autonomous timing gate software. Built the car's live telemetry system, wrote the precharge controller firmware, worked on CAN data compression, and design wiring harnesses and custom PCBs in Altium.</p>
       </div>
     </article>
   </div>
