@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keegan Allen</title>
 <meta name="description" content="Keegan Allen, electrical engineering student at Colorado School of Mines working on embedded firmware and audio.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keegan Allen">
+<meta property="og:title" content="Keegan Allen">
+<meta property="og:description" content="Keegan Allen, electrical engineering student at Colorado School of Mines working on embedded firmware and audio.">
+<meta property="og:url" content="https://keeganallen9.github.io/">
+<meta property="og:image" content="https://keeganallen9.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Keegan Allen">
+<meta name="twitter:description" content="Keegan Allen, electrical engineering student at Colorado School of Mines working on embedded firmware and audio.">
+<meta name="twitter:image" content="https://keeganallen9.github.io/og-image.png">
+<meta name="theme-color" content="#14121b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -20,156 +33,21 @@
     </div>
     <div>
       <p class="intro">Electrical engineering student at Colorado School of Mines, graduating in May 2028. My work focuses on embedded firmware and audio, and I also work as a sound engineer for live shows.</p>
-      <div class="contact">
+      <nav class="contact">
         <a href="https://github.com/KeeganAllen9">github</a>
         <a href="https://github.com/CornHusker89">github (cornhusker89)</a>
         <a href="https://www.linkedin.com/in/keegan-allen-80b2bb385/">linkedin</a>
-      </div>
+      </nav>
+      <nav class="jump">
+        <a href="#experience">experience</a>
+        <a href="#formula-sae">formula sae</a>
+        <a href="#projects">projects</a>
+      </nav>
     </div>
   </header>
 
-  <h2>Projects</h2>
+  <h2 id="experience">Experience</h2>
   <div class="grid">
-
-    <article class="card wide">
-      <img src="images/pedal/cover.jpg" alt="Digital guitar pedal" onerror="this.remove()">
-      <div class="body">
-        <h3><a href="projects/pedal.html">Digital guitar pedal</a></h3>
-        <div class="meta">in progress</div>
-        <p>A stereo delay and chorus pedal built around real-time DSP firmware that I am writing for an STM32H743. Audio runs through a WM8904 codec at 48 kHz and 24-bit, with about half a megabyte of internal SRAM dedicated to the delay lines for both effects. I am also designing the PCB, the power system, and a 3D-printed enclosure.</p>
-        <div class="stack">STM32H7 / C / DSP / Altium / 3D printing</div>
-        <div class="more">read more &rarr;</div>
-      </div>
-    </article>
-
-    <article class="card wide flip">
-      <img src="images/spawnhouses/cover.jpg" alt="SpawnHouses" onerror="this.remove()">
-      <div class="body">
-        <h3><a href="projects/spawnhouses.html">SpawnHouses</a></h3>
-        <div class="meta">C# game mod &middot; 325k+ downloads &middot; <a href="https://github.com/CornHusker89/SpawnHouses-Tmod">source</a></div>
-        <p>A tModLoader mod with over 325,000 downloads. The parts I am most proud of are the procedural generation system, which assembles structures from modular pieces under cost and space constraints, a seamless and polished user experience, and a custom camera and tile renderer.</p>
-        <div class="stack">C# / procedural generation / rendering / UX</div>
-        <div class="more">read more &rarr;</div>
-      </div>
-    </article>
-
-    <article class="card wide">
-      <img src="images/local-ai/cover.jpg" alt="Local AI setup" onerror="this.remove()">
-      <div class="body">
-        <h3><a href="projects/local-ai.html">Local AI setup</a></h3>
-        <div class="meta">home lab</div>
-        <p>I run local language models on my previous desktop's RTX 2070 Super and access them from my laptop over Tailscale. I wrote my own agent and tool server so the model can work directly with files on my computer, with a small guard model approving actions before they run, along with an embedding server for search.</p>
-        <div class="stack">Ollama / Python / MCP / Tailscale</div>
-        <div class="more">read more &rarr;</div>
-      </div>
-    </article>
-
-    <article class="card quarter">
-      <img src="images/chem-e-car/cover.jpg" alt="Chem-E-Car" onerror="this.remove()">
-      <div class="body">
-        <h3><a href="projects/chem-e-car.html">Chem-E-Car</a></h3>
-        <div class="meta">AIChE competition &middot; 3rd at regionals</div>
-        <p>Chem-E-Car is a collegiate competition run by AIChE, where student teams build small cars that are powered and stopped by chemical reactions. I designed the car's electrical system and wrote its entire codebase. Our car placed 3rd at regionals and qualified for nationals.</p>
-        <div class="stack">Arduino / C++ / sensors / solenoid control</div>
-        <div class="more">read more &rarr;</div>
-      </div>
-    </article>
-
-    <article class="card quarter">
-      <img src="images/analytics-server/cover.jpg" alt="Self-hosted analytics server" onerror="this.remove()">
-      <div class="body">
-        <h3><a href="projects/analytics-server.html">Self-hosted analytics server</a></h3>
-        <div class="meta">for SpawnHouses</div>
-        <p>Tracks player engagement with SpawnHouses through a web API that I host on AWS. I set up the networking for the full stack, with Flask served through Waitress behind nginx.</p>
-        <div class="stack">Python / Flask / Waitress / nginx / AWS</div>
-        <div class="more">read more &rarr;</div>
-      </div>
-    </article>
-
-    <article class="card quarter">
-      <img src="images/tmodloader/cover.jpg" alt="tModLoader contribution" onerror="this.remove()">
-      <div class="body">
-        <h3><a href="projects/tmodloader.html">tModLoader contribution</a></h3>
-        <div class="meta">open source &middot; <a href="https://github.com/tModLoader/tModLoader/pull/4574">merged PR</a></div>
-        <p>A contribution to tModLoader, the open-source framework that every Terraria mod is built on. My merged pull request adds a check for broken tModLoader methods when mod assemblies are verified.</p>
-        <div class="stack">C# / open source</div>
-        <div class="more">read more &rarr;</div>
-      </div>
-    </article>
-
-    <article class="card quarter">
-      <img src="images/wiki-search-bot/cover.jpg" alt="AI wiki search bot" onerror="this.remove()">
-      <div class="body">
-        <h3><a href="projects/wiki-search-bot.html">AI wiki search bot</a></h3>
-        <div class="meta">Discord bot &middot; 2023</div>
-        <p>In 2023, before this approach was widely used, I built a Discord bot that answers questions using a game wiki I maintain. It runs an embedding search over the wiki to find the sections most relevant to a question, then provides them to ChatGPT as context and posts the answer in Discord.</p>
-        <div class="stack">Python / embeddings / OpenAI API / Discord</div>
-        <div class="more">read more &rarr;</div>
-      </div>
-    </article>
-
-  </div>
-
-  <h2>Formula SAE</h2>
-  <p class="section-intro">I am a member of the electrical and software team for Colorado School of Mines Formula SAE, which builds both an electric and a combustion race car.</p>
-  <div class="grid">
-
-    <article class="card half">
-      <img src="images/fsae-telemetry/cover.jpg" alt="Live telemetry" onerror="this.remove()">
-      <div class="body">
-        <h3><a href="projects/fsae-telemetry.html">Live telemetry</a></h3>
-        <div class="meta">Formula SAE</div>
-        <p>A full-stack live telemetry system for our car. STM-based boards on the car share data over CAN, a Teensy collects it and transmits it over an XBee radio, and a Raspberry Pi on the receiving end takes it in through a second XBee and decodes it using the car's DBC file.</p>
-        <div class="stack">Teensy / XBee / CAN / Raspberry Pi / DBC</div>
-        <div class="more">read more &rarr;</div>
-      </div>
-    </article>
-
-    <article class="card half">
-      <img src="images/precharge/cover.jpg" alt="Precharge controller" onerror="this.remove()">
-      <div class="body">
-        <h3><a href="projects/precharge.html">Precharge controller</a></h3>
-        <div class="meta">Formula SAE &middot; in progress</div>
-        <p>Firmware for the precharge controller on our electric car, running on an STM32F042. It charges the tractive system up to battery voltage before the main contactor closes, checking the voltage against the expected RC charging curve the whole way and opening both relays if anything falls outside it.</p>
-        <div class="stack">STM32F042 / C / HAL / ADC with DMA</div>
-        <div class="more">read more &rarr;</div>
-      </div>
-    </article>
-
-    <article class="card third">
-      <img src="images/timing-gates/cover.jpg" alt="Autonomous timing gates" onerror="this.remove()">
-      <div class="body">
-        <h3>Autonomous timing gates</h3>
-        <div class="meta">Formula SAE &middot; team lead</div>
-        <p>I lead a team of three developing the software for our autonomous timing gates.</p>
-        <div class="stack">software</div>
-      </div>
-    </article>
-
-    <article class="card third">
-      <img src="images/can-compression/cover.jpg" alt="CAN data compression" onerror="this.remove()">
-      <div class="body">
-        <h3>CAN data compression</h3>
-        <div class="meta">Formula SAE</div>
-        <p>A separate project focused on compressing data from the car's CAN bus.</p>
-        <div class="stack">CAN</div>
-      </div>
-    </article>
-
-    <article class="card third">
-      <img src="images/harnesses-pcbs/cover.jpg" alt="Harnesses and PCBs" onerror="this.remove()">
-      <div class="body">
-        <h3>Harnesses and PCBs</h3>
-        <div class="meta">Formula SAE</div>
-        <p>I build wiring harnesses for the car and design custom PCBs in Altium.</p>
-        <div class="stack">Altium / wiring harnesses</div>
-      </div>
-    </article>
-
-  </div>
-
-  <h2>Experience</h2>
-  <div class="jobs">
     <article class="card">
       <div class="body">
         <h3>Firmware Engineering Intern</h3>
@@ -187,12 +65,136 @@
     </article>
   </div>
 
-  <h2>Skills</h2>
-  <dl>
-    <dt>languages</dt><dd>C, C++, Python, C#, Java, Lua, TypeScript, Bash</dd>
-    <dt>embedded</dt><dd>ARM Cortex-M, CAN, I2C, UART, SWD/JTAG</dd>
-    <dt>tools</dt><dd>Altium, SolidWorks, Git, Docker, Keil</dd>
-  </dl>
+
+  <h2 id="formula-sae">Formula SAE</h2>
+  <p class="section-intro">I am a member of the electrical and software team for Colorado School of Mines Formula SAE, which builds both an electric and a combustion race car.</p>
+  <div class="grid">
+
+    <article class="card">
+      <img src="images/fsae-telemetry/cover.jpg" alt="Live telemetry" onerror="this.remove()">
+      <div class="body">
+        <h3><a href="projects/fsae-telemetry.html">Live telemetry</a></h3>
+        <div class="meta">Formula SAE</div>
+        <p>A full-stack live telemetry system for our car. STM-based boards on the car share data over CAN, a Teensy collects it and transmits it over an XBee radio, and a Raspberry Pi on the receiving end takes it in through a second XBee and decodes it using the car's DBC file.</p>
+        <div class="stack">Teensy / XBee / CAN / Raspberry Pi / DBC</div>
+        <div class="more">read more &rarr;</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="images/precharge/cover.jpg" alt="Precharge controller" onerror="this.remove()">
+      <div class="body">
+        <h3><a href="projects/precharge.html">Precharge controller</a></h3>
+        <div class="meta">Formula SAE &middot; in progress</div>
+        <p>Firmware for the precharge controller on our electric car, running on an STM32F042. It charges the tractive system up to battery voltage before the main contactor closes, checking the voltage against the expected RC charging curve the whole way and opening both relays if anything falls outside it.</p>
+        <div class="stack">STM32F042 / C / HAL / ADC with DMA</div>
+        <div class="more">read more &rarr;</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="images/timing-gates/cover.jpg" alt="Autonomous timing gates" onerror="this.remove()">
+      <div class="body">
+        <h3>Autonomous timing gates</h3>
+        <div class="meta">Formula SAE &middot; team lead</div>
+        <p>I lead a team of three developing the software for our autonomous timing gates.</p>
+        <div class="stack">software</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="images/can-compression/cover.jpg" alt="CAN data compression" onerror="this.remove()">
+      <div class="body">
+        <h3>CAN data compression</h3>
+        <div class="meta">Formula SAE</div>
+        <p>A separate project focused on compressing data from the car's CAN bus.</p>
+        <div class="stack">CAN</div>
+      </div>
+    </article>
+    <article class="card wide">
+      <img src="images/harnesses-pcbs/cover.jpg" alt="Harnesses and PCBs" onerror="this.remove()">
+      <div class="body">
+        <h3>Harnesses and PCBs</h3>
+        <div class="meta">Formula SAE</div>
+        <p>I build wiring harnesses for the car and design custom PCBs in Altium.</p>
+        <div class="stack">Altium / wiring harnesses</div>
+      </div>
+    </article>
+
+  </div>
+
+  <h2 id="projects">Projects</h2>
+  <div class="grid">
+
+    <article class="card wide">
+      <img src="images/pedal/cover.jpg" alt="Digital guitar pedal" onerror="this.remove()">
+      <div class="body">
+        <h3><a href="projects/pedal.html">Digital guitar pedal</a></h3>
+        <div class="meta">in progress</div>
+        <p>A stereo delay and chorus pedal built around real-time DSP firmware that I am writing for an STM32H743. Audio runs through a WM8904 codec at 48 kHz and 24-bit, with about half a megabyte of internal SRAM dedicated to the delay lines for both effects. I am also designing the PCB, the power system, and a 3D-printed enclosure.</p>
+        <div class="stack">STM32H7 / C / DSP / Altium / 3D printing</div>
+        <div class="more">read more &rarr;</div>
+      </div>
+    </article>
+    <article class="card wide flip">
+      <img src="images/spawnhouses/cover.jpg" alt="SpawnHouses" onerror="this.remove()">
+      <div class="body">
+        <h3><a href="projects/spawnhouses.html">SpawnHouses</a></h3>
+        <div class="meta">C# game mod &middot; 325k+ downloads &middot; <a href="https://github.com/CornHusker89/SpawnHouses-Tmod">source</a></div>
+        <p>A tModLoader mod with over 325,000 downloads. The parts I am most proud of are the procedural generation system, which assembles structures from modular pieces under cost and space constraints, a seamless and polished user experience, and a custom camera and tile renderer.</p>
+        <div class="stack">C# / procedural generation / rendering / UX</div>
+        <div class="more">read more &rarr;</div>
+      </div>
+    </article>
+    <article class="card wide">
+      <img src="images/local-ai/cover.jpg" alt="Local AI setup" onerror="this.remove()">
+      <div class="body">
+        <h3><a href="projects/local-ai.html">Local AI setup</a></h3>
+        <div class="meta">home lab</div>
+        <p>I run local language models on my previous desktop's RTX 2070 Super and access them from my laptop over Tailscale. I wrote my own agent and tool server so the model can work directly with files on my computer, with a small guard model approving actions before they run, along with an embedding server for search.</p>
+        <div class="stack">Ollama / Python / MCP / Tailscale</div>
+        <div class="more">read more &rarr;</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="images/chem-e-car/cover.jpg" alt="Chem-E-Car" onerror="this.remove()">
+      <div class="body">
+        <h3><a href="projects/chem-e-car.html">Chem-E-Car</a></h3>
+        <div class="meta">AIChE competition &middot; 3rd at regionals</div>
+        <p>Chem-E-Car is a collegiate competition run by AIChE, where student teams build small cars that are powered and stopped by chemical reactions. I designed the car's electrical system and wrote its entire codebase. Our car placed 3rd at regionals and qualified for nationals.</p>
+        <div class="stack">Arduino / C++ / sensors / solenoid control</div>
+        <div class="more">read more &rarr;</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="images/analytics-server/cover.jpg" alt="Self-hosted analytics server" onerror="this.remove()">
+      <div class="body">
+        <h3><a href="projects/analytics-server.html">Self-hosted analytics server</a></h3>
+        <div class="meta">for SpawnHouses</div>
+        <p>Tracks player engagement with SpawnHouses through a web API that I host on AWS. I set up the networking for the full stack, with Flask served through Waitress behind nginx.</p>
+        <div class="stack">Python / Flask / Waitress / nginx / AWS</div>
+        <div class="more">read more &rarr;</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="images/tmodloader/cover.jpg" alt="tModLoader contribution" onerror="this.remove()">
+      <div class="body">
+        <h3><a href="projects/tmodloader.html">tModLoader contribution</a></h3>
+        <div class="meta">open source &middot; <a href="https://github.com/tModLoader/tModLoader/pull/4574">merged PR</a></div>
+        <p>A contribution to tModLoader, the open-source framework that every Terraria mod is built on. My merged pull request adds a check for broken tModLoader methods when mod assemblies are verified.</p>
+        <div class="stack">C# / open source</div>
+        <div class="more">read more &rarr;</div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="images/wiki-search-bot/cover.jpg" alt="AI wiki search bot" onerror="this.remove()">
+      <div class="body">
+        <h3><a href="projects/wiki-search-bot.html">AI wiki search bot</a></h3>
+        <div class="meta">Discord bot &middot; 2023</div>
+        <p>In 2023, before this approach was widely used, I built a Discord bot that answers questions using a game wiki I maintain. It runs an embedding search over the wiki to find the sections most relevant to a question, then provides them to ChatGPT as context and posts the answer in Discord.</p>
+        <div class="stack">Python / embeddings / OpenAI API / Discord</div>
+        <div class="more">read more &rarr;</div>
+      </div>
+    </article>
+
+  </div>
 
   <footer>
     <span>Outside of engineering, I play electric and acoustic guitar, viola, and electric violin.</span>

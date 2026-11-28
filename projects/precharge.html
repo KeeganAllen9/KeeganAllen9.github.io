@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Precharge controller | Keegan Allen</title>
+<meta name="description" content="Firmware for the precharge controller on our electric car, running on an STM32F042. It charges the tractive system up to battery voltage before the main contactor closes, checking the voltage against the expected RC charging curve the whole way and opening both relays if anything falls outside it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keegan Allen">
+<meta property="og:title" content="Precharge controller | Keegan Allen">
+<meta property="og:description" content="Firmware for the precharge controller on our electric car, running on an STM32F042. It charges the tractive system up to battery voltage before the main contactor closes, checking the voltage against the expected RC charging curve the whole way and opening both relays if anything falls outside it.">
+<meta property="og:url" content="https://keeganallen9.github.io/projects/precharge.html">
+<meta property="og:image" content="https://keeganallen9.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Precharge controller | Keegan Allen">
+<meta name="twitter:description" content="Firmware for the precharge controller on our electric car, running on an STM32F042. It charges the tractive system up to battery voltage before the main contactor closes, checking the voltage against the expected RC charging curve the whole way and opening both relays if anything falls outside it.">
+<meta name="twitter:image" content="https://keeganallen9.github.io/og-image.png">
+<meta name="theme-color" content="#14121b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -12,7 +26,7 @@
 <body>
 <div class="page">
 
-  <a class="back" href="../index.html">&larr; Keegan Allen</a>
+  <nav class="crumbs"><a href="../index.html">Keegan Allen</a> <span>/</span> <a href="../index.html#formula-sae">Formula SAE</a></nav>
 
   <div class="proj-head">
     <h1>Precharge controller</h1>
@@ -62,8 +76,13 @@
   </section>
   <script>window.addEventListener("load",()=>document.querySelectorAll(".photos").forEach(s=>{if(!s.querySelector("figure"))s.remove()}))</script>
 
+  <nav class="pager">
+    <a class="prev" href="fsae-telemetry.html"><span>&larr; previous</span>Live telemetry</a>
+    <a class="next" href="pedal.html"><span>next &rarr;</span>Digital guitar pedal</a>
+  </nav>
+
   <footer>
-    <span>Outside of engineering I play electric and acoustic guitar, viola and electric violin.</span>
+    <span>Outside of engineering, I play electric and acoustic guitar, viola, and electric violin.</span>
     <span class="small">&copy; 2026 Keegan Allen</span>
   </footer>
 
