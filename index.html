@@ -8,82 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #14121b;
-    --card: #1a1823;
-    --text: #d9d5e3;
-    --bright: #f1eef7;
-    --dim: #8c869c;
-    --rule: #2b2737;
-    --pink: #ff6fae;
-    --cyan: #7fdfe6;
-    --mono: "IBM Plex Mono", ui-monospace, monospace;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 17px/1.65 "IBM Plex Serif", Georgia, serif;
-  }
-  .page { max-width: 1480px; margin: 0 auto; padding: 64px clamp(20px, 4vw, 56px) 72px; }
-  a { color: var(--cyan); text-decoration: none; border-bottom: 1px solid rgba(127, 223, 230, 0.35); }
-  a:hover { border-bottom-color: var(--cyan); }
-
-  header { display: grid; gap: 12px 64px; align-items: end; }
-  @media (min-width: 980px) { header { grid-template-columns: auto 1fr; } }
-  h1 {
-    font-family: var(--mono); font-weight: 500; font-size: clamp(30px, 3.4vw, 42px);
-    letter-spacing: 0.02em; margin: 0; color: var(--bright);
-    text-shadow: 0 0 16px rgba(255, 111, 174, 0.25);
-  }
-  .line { height: 2px; width: 140px; margin: 14px 0 0; background: linear-gradient(90deg, var(--pink), var(--cyan)); opacity: 0.8; }
-  .intro { margin: 0 0 10px; max-width: 720px; }
-  .contact { font-family: var(--mono); font-size: 14px; color: var(--dim); }
-  .contact a { margin-right: 20px; }
-
-  h2 {
-    font-family: var(--mono); font-weight: 500; font-size: 14px; text-transform: uppercase;
-    letter-spacing: 0.14em; color: var(--pink); margin: 64px 0 18px;
-    display: flex; align-items: center; gap: 16px;
-  }
-  h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
-
-  .grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
-  @media (min-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-  .card {
-    background: var(--card); border: 1px solid var(--rule); border-radius: 4px;
-    display: flex; flex-direction: column; overflow: hidden;
-    transition: border-color 0.2s;
-  }
-  .card:hover { border-color: rgba(255, 111, 174, 0.45); }
-  .card.wide { grid-column: 1 / -1; }
-  @media (min-width: 1100px) {
-    .card.wide { flex-direction: row; }
-    .card.wide img { width: 50%; aspect-ratio: auto; min-height: 320px; border-bottom: 0; border-right: 1px solid var(--rule); }
-    .card.wide .body p { max-width: 900px; }
-    .card.wide.flip { flex-direction: row-reverse; }
-    .card.wide.flip img { border-right: 0; border-left: 1px solid var(--rule); }
-  }
-  .card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--rule); }
-  .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
-  .card h3 { font-size: 19px; font-weight: 600; margin: 0; color: var(--bright); }
-  .meta { font-family: var(--mono); font-size: 13px; color: var(--dim); margin: 2px 0 10px; }
-  .card p { margin: 0 0 14px; }
-  .stack { font-family: var(--mono); font-size: 13px; color: var(--dim); margin-top: auto; }
-
-  .jobs { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-
-  dl { margin: 0; display: grid; gap: 6px 20px; grid-template-columns: 110px 1fr; max-width: 820px; }
-  dt { font-family: var(--mono); font-size: 14px; color: var(--dim); padding-top: 2px; }
-  dd { margin: 0; }
-  @media (max-width: 520px) { dl { grid-template-columns: 1fr; } dt { margin-top: 8px; } }
-
-  footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--dim); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  footer .small { font-family: var(--mono); font-size: 12px; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="page">
@@ -107,52 +32,57 @@
   <div class="grid">
 
     <article class="card wide">
-      <img src="images/pedal.jpg" alt="Digital guitar pedal prototype" onerror="this.remove()">
+      <img src="images/pedal/cover.jpg" alt="Digital guitar pedal" onerror="this.remove()">
       <div class="body">
-        <h3>Digital guitar pedal</h3>
+        <h3><a href="projects/pedal.html">Digital guitar pedal</a></h3>
         <div class="meta">in progress</div>
-        <p>A stereo delay and chorus pedal I'm designing from the ground up, PCB and enclosure included. It runs on an STM32H743 with a WM8904 codec at 48 kHz and 24-bit, with about half a megabyte of internal SRAM set aside for the delay buffers. It runs off an internal battery that charges over USB-C, and also has a 9V barrel jack so it can sit on a normal pedalboard. Right now I'm prototyping on a Nucleo board, and the enclosure will be 3D printed, sanded and painted so it looks like an actual pedal instead of a hobby box.</p>
+        <p>A stereo delay and chorus pedal I'm designing from the ground up, PCB and enclosure included. It runs on an STM32H743 with a WM8904 codec at 48 kHz and 24-bit, with about half a megabyte of internal SRAM set aside for the delay buffers. It runs off an internal battery that charges over USB-C, and also has a 9V barrel jack so it can sit on a normal pedalboard.</p>
         <div class="stack">STM32H7 / C / Altium / 3D printing</div>
+        <div class="more">read more &rarr;</div>
       </div>
     </article>
 
     <article class="card wide flip">
-      <img src="images/spawnhouses.jpg" alt="SpawnHouses screenshot" onerror="this.remove()">
+      <img src="images/spawnhouses/cover.jpg" alt="SpawnHouses" onerror="this.remove()">
       <div class="body">
-        <h3>SpawnHouses</h3>
+        <h3><a href="projects/spawnhouses.html">SpawnHouses</a></h3>
         <div class="meta">C# game mod &middot; 325k+ downloads &middot; <a href="https://github.com/CornHusker89/SpawnHouses-Tmod">source</a></div>
-        <p>A tModLoader mod with over 325,000 downloads. A lot of the fun for me was the user experience, making everything feel seamless and polished so it fits in like it was always part of the game. On the technical side, the parts I'm happiest with are a camera system that blends between moves with Hermite splines so it stays smooth when interrupted, and a tile renderer that works outside the game's normal tilemap.</p>
+        <p>A tModLoader mod with over 325,000 downloads. A lot of the fun for me was the user experience, making everything feel seamless and polished so it fits in like it was always part of the game. On the technical side, the parts I'm happiest with are a camera system that blends between moves with Hermite splines, and a tile renderer that works outside the game's normal tilemap.</p>
         <div class="stack">C# / rendering / UX</div>
+        <div class="more">read more &rarr;</div>
       </div>
     </article>
 
     <article class="card">
-      <img src="images/fsae.jpg" alt="Formula SAE car" onerror="this.remove()">
+      <img src="images/fsae-telemetry/cover.jpg" alt="Timing gates and telemetry" onerror="this.remove()">
       <div class="body">
-        <h3>Timing gates and telemetry</h3>
+        <h3><a href="projects/fsae-telemetry.html">Timing gates and telemetry</a></h3>
         <div class="meta">Formula SAE</div>
         <p>I lead a team of three writing the software for our autonomous timing gates. I also work on compressing CAN bus data so it can be sent back over an RF transceiver as live telemetry, and I build wiring harnesses and custom PCBs for the car.</p>
         <div class="stack">CAN / RF / Altium</div>
+        <div class="more">read more &rarr;</div>
       </div>
     </article>
 
     <article class="card">
-      <img src="images/analytics.jpg" alt="Analytics server dashboard" onerror="this.remove()">
+      <img src="images/analytics-server/cover.jpg" alt="Self-hosted analytics server" onerror="this.remove()">
       <div class="body">
-        <h3>Self-hosted analytics server</h3>
+        <h3><a href="projects/analytics-server.html">Self-hosted analytics server</a></h3>
         <div class="meta">for SpawnHouses</div>
         <p>Tracks how players engage with SpawnHouses. It's a web API I host myself on AWS, and I set up the networking for the full stack, with Flask served through Waitress behind nginx.</p>
         <div class="stack">Python / Flask / Waitress / nginx / AWS</div>
+        <div class="more">read more &rarr;</div>
       </div>
     </article>
 
     <article class="card">
-      <img src="images/tmodloader.jpg" alt="tModLoader" onerror="this.remove()">
+      <img src="images/tmodloader/cover.jpg" alt="tModLoader contribution" onerror="this.remove()">
       <div class="body">
-        <h3>tModLoader contribution</h3>
+        <h3><a href="projects/tmodloader.html">tModLoader contribution</a></h3>
         <div class="meta">open source &middot; <a href="https://github.com/tModLoader/tModLoader/pull/4574">merged PR</a></div>
-        <p>tModLoader is the modding framework for Terraria, with nearly 300 contributors, about 5,800 stars on GitHub and a peak of almost 79,000 players at once on Steam. Every change goes through review, since anything that breaks ships to every player and every mod. My merged PR adds a check for broken tModLoader methods when mod assemblies are verified.</p>
+        <p>tModLoader is the modding framework for Terraria, with nearly 300 contributors, about 5,800 stars on GitHub and a peak of almost 79,000 players at once on Steam. My merged PR adds a check for broken tModLoader methods when mod assemblies are verified.</p>
         <div class="stack">C# / open source</div>
+        <div class="more">read more &rarr;</div>
       </div>
     </article>
 

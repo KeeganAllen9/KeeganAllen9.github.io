@@ -1,10 +1,10 @@
-Drop photos here with these names and they show up on the cards automatically
+Photos for the site.
 
-- pedal.jpg
-- spawnhouses.jpg
-- fsae.jpg
-- analytics.jpg
-- tmodloader.jpg
-- roxy.jpg
+Each project has its own folder (pedal, spawnhouses, fsae-telemetry, analytics-server, tmodloader).
 
-Wide shots work best. The pedal and SpawnHouses photos sit beside the text on wide screens, the rest get cropped to 16:9 across the top of their card.
+- cover.jpg shows on the home page card and at the top of the project page
+- 01.jpg to 12.jpg fill the photo gallery on the project page, in order
+
+To add a caption, open the project page in projects/ and type it inside the matching <figcaption></figcaption>.
+
+roxy.jpg in this folder shows on the Roxy card under Experience.

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpawnHouses | Keegan Allen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="page">
+
+  <a class="back" href="../index.html">&larr; Keegan Allen</a>
+
+  <div class="proj-head">
+    <h1>SpawnHouses</h1>
+    <div class="line"></div>
+    <div class="meta">C# game mod &middot; 325k+ downloads &middot; <a href="https://github.com/CornHusker89/SpawnHouses-Tmod">source</a></div>
+  </div>
+
+  <img class="cover" src="../images/spawnhouses/cover.jpg" alt="SpawnHouses" onerror="this.remove()">
+
+  <div class="article">
+
+  <p>SpawnHouses is a mod for Terraria built on tModLoader, and it has over 325,000 downloads. A lot of the fun for me was the user experience. I wanted everything to feel seamless and polished, so it fits in like it was always part of the game instead of feeling bolted on.</p>
+
+  <h2>Camera system</h2>
+  <p>The mod has its own camera system with smooth transitions and zoom control. Moves blend together using Hermite spline interpolation, so if one camera move interrupts another the velocity stays continuous and there's no jerk. Long distances use a teleport cut instead of a really long pan. Getting it solid took some real debugging, including NaN crashes, clamping delta time, and zoom velocity spikes.</p>
+
+  <h2>Custom rendering</h2>
+  <p>I also wrote a tile and wall rendering system that runs outside the game's normal tilemap. That meant dealing with texture loading timing, and replicating the game's paint colors in HSL with tunable constants for regular, deep, shade and negative paints. For tile framing, it borrows a scratch region of the live world so the game's own framing logic does the work automatically.</p>
+
+  <h2>Analytics</h2>
+  <p>To see how people actually use it, the mod reports engagement to a <a href="analytics-server.html">self-hosted analytics server</a> I built and run on AWS.</p>
+
+  <div class="stack">C# / rendering / UX</div>
+  </div>
+
+  <section class="photos">
+  <h2>Photos</h2>
+  <!-- Drop 01.jpg, 02.jpg ... 12.jpg into images/spawnhouses/ and they show up here.
+       Write a caption inside the matching figcaption if you want one. -->
+  <div class="gallery">
+    <figure><a href="../images/spawnhouses/01.jpg" target="_blank"><img src="../images/spawnhouses/01.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/spawnhouses/02.jpg" target="_blank"><img src="../images/spawnhouses/02.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/spawnhouses/03.jpg" target="_blank"><img src="../images/spawnhouses/03.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/spawnhouses/04.jpg" target="_blank"><img src="../images/spawnhouses/04.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/spawnhouses/05.jpg" target="_blank"><img src="../images/spawnhouses/05.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/spawnhouses/06.jpg" target="_blank"><img src="../images/spawnhouses/06.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/spawnhouses/07.jpg" target="_blank"><img src="../images/spawnhouses/07.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/spawnhouses/08.jpg" target="_blank"><img src="../images/spawnhouses/08.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/spawnhouses/09.jpg" target="_blank"><img src="../images/spawnhouses/09.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/spawnhouses/10.jpg" target="_blank"><img src="../images/spawnhouses/10.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/spawnhouses/11.jpg" target="_blank"><img src="../images/spawnhouses/11.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/spawnhouses/12.jpg" target="_blank"><img src="../images/spawnhouses/12.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+  </div>
+  </section>
+  <script>window.addEventListener("load",()=>document.querySelectorAll(".photos").forEach(s=>{if(!s.querySelector("figure"))s.remove()}))</script>
+
+  <footer>
+    <span>Outside of engineering I play electric and acoustic guitar, viola and electric violin.</span>
+    <span class="small">&copy; 2026 Keegan Allen</span>
+  </footer>
+
+</div>
+</body>
+</html>
