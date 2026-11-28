@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem-E-Car | Keegan Allen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="page">
+
+  <a class="back" href="../index.html">&larr; Keegan Allen</a>
+
+  <div class="proj-head">
+    <h1>Chem-E-Car</h1>
+    <div class="line"></div>
+    <div class="meta">AIChE competition</div>
+  </div>
+
+  <img class="cover" src="../images/chem-e-car/cover.jpg" alt="Chem-E-Car" onerror="this.remove()">
+
+  <div class="article">
+
+  <p>Chem-E-Car is a collegiate competition run by the American Institute of Chemical Engineers (AIChE). Teams build a small car that is powered and stopped by chemical reactions, with the goal of stopping as close as possible to a target distance. I was responsible for the car's electronics and software.</p>
+
+  <h2>Electrical system</h2>
+  <p>I designed the electrical system on a breadboard around an Arduino. The Arduino reads a photoresistor to detect the stopping reaction, shows a running timer on a display, and closes a solenoid to stop the car. The whole system is battery powered, so the car is fully portable.</p>
+
+  <h2>Software</h2>
+  <p>I wrote the entire codebase for the car.</p>
+
+  <h2>Results</h2>
+  <p>The car passed the regional competition and qualified for nationals.</p>
+
+  <div class="stack">Arduino / C++ / electronics</div>
+  </div>
+
+  <section class="photos">
+  <h2>Photos</h2>
+  <!-- Drop 01.jpg, 02.jpg ... 12.jpg into images/chem-e-car/ and they show up here.
+       Write a caption inside the matching figcaption if you want one. -->
+  <div class="gallery">
+    <figure><a href="../images/chem-e-car/01.jpg" target="_blank"><img src="../images/chem-e-car/01.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/chem-e-car/02.jpg" target="_blank"><img src="../images/chem-e-car/02.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/chem-e-car/03.jpg" target="_blank"><img src="../images/chem-e-car/03.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/chem-e-car/04.jpg" target="_blank"><img src="../images/chem-e-car/04.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/chem-e-car/05.jpg" target="_blank"><img src="../images/chem-e-car/05.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/chem-e-car/06.jpg" target="_blank"><img src="../images/chem-e-car/06.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/chem-e-car/07.jpg" target="_blank"><img src="../images/chem-e-car/07.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/chem-e-car/08.jpg" target="_blank"><img src="../images/chem-e-car/08.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/chem-e-car/09.jpg" target="_blank"><img src="../images/chem-e-car/09.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/chem-e-car/10.jpg" target="_blank"><img src="../images/chem-e-car/10.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/chem-e-car/11.jpg" target="_blank"><img src="../images/chem-e-car/11.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/chem-e-car/12.jpg" target="_blank"><img src="../images/chem-e-car/12.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+  </div>
+  </section>
+  <script>window.addEventListener("load",()=>document.querySelectorAll(".photos").forEach(s=>{if(!s.querySelector("figure"))s.remove()}))</script>
+
+  <footer>
+    <span>Outside of engineering, I play electric and acoustic guitar, viola, and electric violin.</span>
+    <span class="small">&copy; 2026 Keegan Allen</span>
+  </footer>
+
+</div>
+</body>
+</html>
