@@ -50,15 +50,21 @@
   }
   h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
 
-  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+  .grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
   .card {
     background: var(--card); border: 1px solid var(--rule); border-radius: 4px;
     display: flex; flex-direction: column; overflow: hidden;
     transition: border-color 0.2s;
   }
   .card:hover { border-color: rgba(255, 111, 174, 0.45); }
-  .card.wide { grid-column: span 2; }
-  @media (max-width: 760px) { .card.wide { grid-column: auto; } }
+  .card.wide { grid-column: 1 / -1; }
+  @media (min-width: 1100px) {
+    .card.wide { flex-direction: row; }
+    .card.wide img { width: 50%; aspect-ratio: auto; min-height: 320px; border-bottom: 0; border-right: 1px solid var(--rule); }
+    .card.wide .body p { max-width: 900px; }
+  }
   .card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--rule); }
   .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
   .card h3 { font-size: 19px; font-weight: 600; margin: 0; color: var(--bright); }
