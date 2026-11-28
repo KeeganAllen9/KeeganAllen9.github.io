@@ -53,6 +53,28 @@
       </div>
     </article>
 
+    <article class="card wide">
+      <img src="images/fsae-telemetry/cover.jpg" alt="Live telemetry" onerror="this.remove()">
+      <div class="body">
+        <h3><a href="projects/fsae-telemetry.html">Live telemetry</a></h3>
+        <div class="meta">Formula SAE</div>
+        <p>Full stack live telemetry for our Formula SAE car. The STM-based boards on the car share data over CAN, a Teensy collects it and sends it out over an XBee radio, and on the other end a Raspberry Pi receives it through a second XBee and decodes it with the car's DBC file. I also lead the team writing our timing gate software, and worked on CAN data compression as a separate project.</p>
+        <div class="stack">Teensy / XBee / CAN / Raspberry Pi / DBC</div>
+        <div class="more">read more &rarr;</div>
+      </div>
+    </article>
+
+    <article class="card wide flip">
+      <img src="images/local-ai/cover.jpg" alt="Local AI setup" onerror="this.remove()">
+      <div class="body">
+        <h3><a href="projects/local-ai.html">Local AI setup</a></h3>
+        <div class="meta">home lab</div>
+        <p>I run local language models on my old desktop's RTX 2070 Super and use them from my laptop over Tailscale. I wrote my own agent and tool server so the model can actually work with files on my computer, with a small guard model approving actions before they run, plus an embedding server for search.</p>
+        <div class="stack">Ollama / Python / MCP / Tailscale</div>
+        <div class="more">read more &rarr;</div>
+      </div>
+    </article>
+
     <article class="card">
       <img src="images/analytics-server/cover.jpg" alt="Self-hosted analytics server" onerror="this.remove()">
       <div class="body">
@@ -76,34 +98,12 @@
     </article>
 
     <article class="card">
-      <img src="images/discord-bots/cover.jpg" alt="Discord bots" onerror="this.remove()">
+      <img src="images/wiki-search-bot/cover.jpg" alt="AI wiki search bot" onerror="this.remove()">
       <div class="body">
-        <h3><a href="projects/discord-bots.html">Discord bots</a></h3>
-        <div class="meta">self-hosted</div>
-        <p>I've made a whole bunch of Discord bots, all deployed and running on my own Raspberry Pi.</p>
-        <div class="stack">Python / Raspberry Pi</div>
-        <div class="more">read more &rarr;</div>
-      </div>
-    </article>
-
-    <article class="card wide">
-      <img src="images/fsae-telemetry/cover.jpg" alt="Live telemetry" onerror="this.remove()">
-      <div class="body">
-        <h3><a href="projects/fsae-telemetry.html">Live telemetry</a></h3>
-        <div class="meta">Formula SAE</div>
-        <p>Full stack live telemetry for our Formula SAE car. The STM-based boards on the car share data over CAN, a Teensy collects it and sends it out over an XBee radio, and on the other end a Raspberry Pi receives it through a second XBee and decodes it with the car's DBC file. I also lead the team writing our timing gate software, and worked on CAN data compression as a separate project.</p>
-        <div class="stack">Teensy / XBee / CAN / Raspberry Pi / DBC</div>
-        <div class="more">read more &rarr;</div>
-      </div>
-    </article>
-
-    <article class="card wide flip">
-      <img src="images/local-ai/cover.jpg" alt="Local AI setup" onerror="this.remove()">
-      <div class="body">
-        <h3><a href="projects/local-ai.html">Local AI setup</a></h3>
-        <div class="meta">home lab</div>
-        <p>I run local language models on my old desktop's RTX 2070 Super and use them from my laptop over Tailscale. I wrote my own agent and tool server so the model can actually work with files on my computer, with a small guard model approving actions before they run, plus an embedding server for search.</p>
-        <div class="stack">Ollama / Python / MCP / Tailscale</div>
+        <h3><a href="projects/wiki-search-bot.html">AI wiki search bot</a></h3>
+        <div class="meta">Discord bot &middot; 2023</div>
+        <p>Back in 2023, before this was really a common thing, I built a Discord bot that answers questions using a game wiki I maintain. It runs an embedding search over the wiki to find the chunks relevant to the question, then hands them to ChatGPT as context and posts the answer in Discord.</p>
+        <div class="stack">Python / embeddings / OpenAI API / Discord</div>
         <div class="more">read more &rarr;</div>
       </div>
     </article>
