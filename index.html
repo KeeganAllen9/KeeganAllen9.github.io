@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keegan Allen</title>
+<meta name="description" content="Keegan Allen, electrical engineering student at Colorado School of Mines working on embedded firmware and audio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #14121b;
+    --text: #d9d5e3;
+    --dim: #8c869c;
+    --rule: #2b2737;
+    --pink: #ff6fae;
+    --cyan: #7fdfe6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.7 "IBM Plex Serif", Georgia, serif;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 72px 24px 80px; }
+  a { color: var(--cyan); text-decoration: none; border-bottom: 1px solid rgba(127, 223, 230, 0.35); }
+  a:hover { border-bottom-color: var(--cyan); }
+
+  h1 {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 500;
+    font-size: 30px;
+    letter-spacing: 0.02em;
+    margin: 0;
+    color: #f1eef7;
+    text-shadow: 0 0 14px rgba(255, 111, 174, 0.25);
+  }
+  .line {
+    height: 2px; width: 120px; margin: 14px 0 22px;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    opacity: 0.8;
+  }
+  .intro { margin: 0 0 10px; }
+  .contact { font-family: "IBM Plex Mono", monospace; font-size: 14px; color: var(--dim); }
+  .contact a { margin-right: 18px; }
+
+  h2 {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 500;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--pink);
+    margin: 56px 0 6px;
+  }
+  .entry { padding: 18px 0; border-bottom: 1px solid var(--rule); }
+  .entry:last-of-type { border-bottom: 0; }
+  .entry h3 { font-size: 18px; font-weight: 600; margin: 0; color: #f1eef7; }
+  .meta { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--dim); margin: 2px 0 8px; }
+  .entry p { margin: 0; }
+  .stack { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--dim); margin-top: 8px; }
+
+  dl { margin: 14px 0 0; display: grid; grid-template-columns: 110px 1fr; gap: 6px 16px; }
+  dt { font-family: "IBM Plex Mono", monospace; font-size: 14px; color: var(--dim); }
+  dd { margin: 0; }
+
+  footer { margin-top: 64px; font-size: 15px; color: var(--dim); }
+  footer .small { font-family: "IBM Plex Mono", monospace; font-size: 12px; margin-top: 8px; }
+  @media (max-width: 520px) { dl { grid-template-columns: 1fr; } dt { margin-top: 8px; } }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Keegan Allen</h1>
+  <div class="line"></div>
+  <p class="intro">Electrical engineering student at Colorado School of Mines, graduating May 2028. I mostly work on embedded firmware and audio, and I spend a good amount of my time running sound for live shows.</p>
+  <div class="contact">
+    <a href="https://github.com/KeeganAllen9">github</a>
+    <a href="https://www.linkedin.com/in/keegan-allen-80b2bb385/">linkedin</a>
+  </div>
+
+  <h2>Projects</h2>
+
+  <div class="entry">
+    <h3>Digital guitar pedal</h3>
+    <div class="meta">in progress</div>
+    <p>A stereo delay and chorus pedal I'm designing from the ground up, PCB and enclosure included. It runs on an STM32H743 with a WM8904 codec at 48 kHz and 24-bit, with about half a megabyte of internal SRAM set aside for the delay buffers. It runs off an internal battery that charges over USB-C, and also has a 9V barrel jack so it can sit on a normal pedalboard. Right now I'm prototyping on a Nucleo board, and the enclosure will be 3D printed, sanded and painted so it looks like an actual pedal instead of a hobby box.</p>
+    <div class="stack">STM32H7 / C / Altium / 3D printing</div>
+  </div>
+
+  <div class="entry">
+    <h3>Timing gates and telemetry</h3>
+    <div class="meta">Formula SAE</div>
+    <p>I lead a team of three writing the software for our autonomous timing gates. I also work on compressing CAN bus data so it can be sent back over an RF transceiver as live telemetry, and I build wiring harnesses and custom PCBs for the car.</p>
+    <div class="stack">CAN / RF / Altium</div>
+  </div>
+
+  <div class="entry">
+    <h3>SpawnHouses</h3>
+    <div class="meta">C# game mod &middot; <a href="https://github.com/CornHusker89/SpawnHouses-Tmod">source</a></div>
+    <p>A tModLoader mod. The parts I'm happiest with are a camera system that blends between moves with Hermite splines so it stays smooth when interrupted, and a tile renderer that works outside the game's normal tilemap.</p>
+    <div class="stack">C# / rendering</div>
+  </div>
+
+  <div class="entry">
+    <h3>Self-hosted analytics server</h3>
+    <div class="meta">Python</div>
+    <p>A Python web server I wrote and host myself for collecting and viewing analytics. Alongside that, I've contributed to a large open-source project and written a C# extension with over 300k users.</p>
+  </div>
+
+  <h2>Experience</h2>
+
+  <div class="entry">
+    <h3>Firmware Engineering Intern, Allegion</h3>
+    <div class="meta">May 2026 &ndash; Aug 2026</div>
+    <p>Fixed issues in legacy lock firmware, including board to board communication, flash memory layout and a field database migration. Tuned low-level RF antenna registers, which brought credential programming failures from about 75% to under 5% in the lab. Debugged ARM Cortex-M with Keil, JTAG and an oscilloscope.</p>
+  </div>
+
+  <div class="entry">
+    <h3>Sound Engineering Intern, Roxy Theatre</h3>
+    <div class="meta">May 2026 &ndash; present</div>
+    <p>Set up shows, build multistage effects chains and mix live.</p>
+  </div>
+
+  <div class="entry">
+    <h3>Electrical and Software, Formula SAE</h3>
+    <div class="meta">Aug 2025 &ndash; present</div>
+    <p>Team lead for the autonomous timing gate software. Work on CAN telemetry over RF, wiring harnesses and custom PCBs in Altium.</p>
+  </div>
+
+  <h2>Skills</h2>
+  <dl>
+    <dt>languages</dt><dd>C, C++, Python, C#, Java, Lua, TypeScript, Bash</dd>
+    <dt>embedded</dt><dd>ARM Cortex-M, CAN, I2C, UART, SWD/JTAG</dd>
+    <dt>tools</dt><dd>Altium, SolidWorks, Git, Docker, Keil</dd>
+  </dl>
+
+  <footer>
+    Outside of engineering I play electric and acoustic guitar, viola and electric violin.
+    <div class="small">&copy; 2026 Keegan Allen</div>
+  </footer>
+
+</main>
+</body>
+</html>
