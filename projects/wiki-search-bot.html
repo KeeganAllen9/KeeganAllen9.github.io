@@ -24,11 +24,11 @@
 
   <div class="article">
 
-  <p>I help maintain a custom wiki for a game, and back in 2023, before this kind of thing was really popular, I built a Discord bot that answers people's questions using the wiki's own content.</p>
+  <p>I help maintain a custom wiki for a game. In 2023, before this approach was widely used, I built a Discord bot that answers users' questions using the wiki's own content.</p>
 
   <h2>How it works</h2>
-  <p>First, every page on the wiki gets split into chunks and turned into embeddings. When someone asks a question in Discord, the bot embeds the question and runs an embedding search to find the chunks that are most relevant to it. Those chunks get fed to ChatGPT as context along with the question, and the answer gets posted back in Discord.</p>
-  <p>It's what's now usually called retrieval-augmented generation, so the answers come from what the wiki actually says.</p>
+  <p>Each page on the wiki is split into chunks and converted into embeddings. When a user asks a question in Discord, the bot embeds the question and runs an embedding search to find the most relevant chunks. Those chunks are passed to ChatGPT as context along with the question, and the answer is posted back in Discord.</p>
+  <p>This approach is now commonly known as retrieval-augmented generation, and it keeps answers grounded in what the wiki actually says.</p>
 
   <div class="stack">Python / embeddings / OpenAI API / Discord</div>
   </div>
@@ -55,7 +55,7 @@
   <script>window.addEventListener("load",()=>document.querySelectorAll(".photos").forEach(s=>{if(!s.querySelector("figure"))s.remove()}))</script>
 
   <footer>
-    <span>Outside of engineering I play electric and acoustic guitar, viola and electric violin.</span>
+    <span>Outside of engineering, I play electric and acoustic guitar, viola, and electric violin.</span>
     <span class="small">&copy; 2026 Keegan Allen</span>
   </footer>
 

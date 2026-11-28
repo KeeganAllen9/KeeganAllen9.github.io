@@ -19,7 +19,7 @@
       <div class="line"></div>
     </div>
     <div>
-      <p class="intro">Electrical engineering student at Colorado School of Mines, graduating May 2028. I mostly work on embedded firmware and audio, and I spend a good amount of my time running sound for live shows.</p>
+      <p class="intro">Electrical engineering student at Colorado School of Mines, graduating in May 2028. My work focuses on embedded firmware and audio, and I also work as a sound engineer for live shows.</p>
       <div class="contact">
         <a href="https://github.com/KeeganAllen9">github</a>
         <a href="https://github.com/CornHusker89">github (cornhusker89)</a>
@@ -36,7 +36,7 @@
       <div class="body">
         <h3><a href="projects/pedal.html">Digital guitar pedal</a></h3>
         <div class="meta">in progress</div>
-        <p>A stereo delay and chorus pedal built around real-time DSP that I'm writing myself on an STM32H743. Audio runs through a WM8904 codec at 48 kHz and 24-bit, and about half a megabyte of internal SRAM holds the delay lines for both effects. I'm designing the PCB, the power system and a 3D-printed enclosure around it too.</p>
+        <p>A stereo delay and chorus pedal built around real-time DSP firmware that I am writing for an STM32H743. Audio runs through a WM8904 codec at 48 kHz and 24-bit, with about half a megabyte of internal SRAM dedicated to the delay lines for both effects. I am also designing the PCB, the power system, and a 3D-printed enclosure.</p>
         <div class="stack">STM32H7 / C / DSP / Altium / 3D printing</div>
         <div class="more">read more &rarr;</div>
       </div>
@@ -47,7 +47,7 @@
       <div class="body">
         <h3><a href="projects/spawnhouses.html">SpawnHouses</a></h3>
         <div class="meta">C# game mod &middot; 325k+ downloads &middot; <a href="https://github.com/CornHusker89/SpawnHouses-Tmod">source</a></div>
-        <p>A tModLoader mod with over 325,000 downloads. The parts I'm happiest with are the procedural generation, which builds structures out of modular pieces under cost and space constraints, a seamless and polished user experience, and a custom camera and tile renderer.</p>
+        <p>A tModLoader mod with over 325,000 downloads. The parts I am most proud of are the procedural generation system, which assembles structures from modular pieces under cost and space constraints, a seamless and polished user experience, and a custom camera and tile renderer.</p>
         <div class="stack">C# / procedural generation / rendering / UX</div>
         <div class="more">read more &rarr;</div>
       </div>
@@ -58,7 +58,7 @@
       <div class="body">
         <h3><a href="projects/fsae-telemetry.html">Live telemetry</a></h3>
         <div class="meta">Formula SAE</div>
-        <p>Full stack live telemetry for our Formula SAE car. The STM-based boards on the car share data over CAN, a Teensy collects it and sends it out over an XBee radio, and on the other end a Raspberry Pi receives it through a second XBee and decodes it with the car's DBC file. I also lead the team writing our timing gate software, and worked on CAN data compression as a separate project.</p>
+        <p>A full-stack live telemetry system for our Formula SAE car. STM-based boards on the car share data over CAN, a Teensy collects it and transmits it over an XBee radio, and a Raspberry Pi on the receiving end takes it in through a second XBee and decodes it using the car's DBC file. I also lead the team developing our timing gate software, and worked on CAN data compression as a separate project.</p>
         <div class="stack">Teensy / XBee / CAN / Raspberry Pi / DBC</div>
         <div class="more">read more &rarr;</div>
       </div>
@@ -69,7 +69,7 @@
       <div class="body">
         <h3><a href="projects/local-ai.html">Local AI setup</a></h3>
         <div class="meta">home lab</div>
-        <p>I run local language models on my old desktop's RTX 2070 Super and use them from my laptop over Tailscale. I wrote my own agent and tool server so the model can actually work with files on my computer, with a small guard model approving actions before they run, plus an embedding server for search.</p>
+        <p>I run local language models on my previous desktop's RTX 2070 Super and access them from my laptop over Tailscale. I wrote my own agent and tool server so the model can work directly with files on my computer, with a small guard model approving actions before they run, along with an embedding server for search.</p>
         <div class="stack">Ollama / Python / MCP / Tailscale</div>
         <div class="more">read more &rarr;</div>
       </div>
@@ -80,7 +80,7 @@
       <div class="body">
         <h3><a href="projects/analytics-server.html">Self-hosted analytics server</a></h3>
         <div class="meta">for SpawnHouses</div>
-        <p>Tracks how players engage with SpawnHouses. It's a web API I host myself on AWS, and I set up the networking for the full stack, with Flask served through Waitress behind nginx.</p>
+        <p>Tracks player engagement with SpawnHouses through a web API that I host on AWS. I set up the networking for the full stack, with Flask served through Waitress behind nginx.</p>
         <div class="stack">Python / Flask / Waitress / nginx / AWS</div>
         <div class="more">read more &rarr;</div>
       </div>
@@ -91,7 +91,7 @@
       <div class="body">
         <h3><a href="projects/tmodloader.html">tModLoader contribution</a></h3>
         <div class="meta">open source &middot; <a href="https://github.com/tModLoader/tModLoader/pull/4574">merged PR</a></div>
-        <p>A contribution to tModLoader itself, the open-source framework that every Terraria mod runs on. My merged PR adds a check for broken tModLoader methods when mod assemblies are verified.</p>
+        <p>A contribution to tModLoader, the open-source framework that every Terraria mod is built on. My merged pull request adds a check for broken tModLoader methods when mod assemblies are verified.</p>
         <div class="stack">C# / open source</div>
         <div class="more">read more &rarr;</div>
       </div>
@@ -102,7 +102,7 @@
       <div class="body">
         <h3><a href="projects/wiki-search-bot.html">AI wiki search bot</a></h3>
         <div class="meta">Discord bot &middot; 2023</div>
-        <p>Back in 2023, before this was really a common thing, I built a Discord bot that answers questions using a game wiki I maintain. It runs an embedding search over the wiki to find the chunks relevant to the question, then hands them to ChatGPT as context and posts the answer in Discord.</p>
+        <p>In 2023, before this approach was widely used, I built a Discord bot that answers questions using a game wiki I maintain. It runs an embedding search over the wiki to find the sections most relevant to a question, then provides them to ChatGPT as context and posts the answer in Discord.</p>
         <div class="stack">Python / embeddings / OpenAI API / Discord</div>
         <div class="more">read more &rarr;</div>
       </div>
@@ -116,7 +116,7 @@
       <div class="body">
         <h3>Firmware Engineering Intern</h3>
         <div class="meta">Allegion &middot; May 2026 &ndash; Aug 2026</div>
-        <p>Fixed issues in legacy lock firmware, including board to board communication, flash memory layout and a field database migration. Tuned low-level RF antenna registers, which brought credential programming failures from about 75% to under 5% in the lab. Debugged ARM Cortex-M with Keil, JTAG and an oscilloscope.</p>
+        <p>Resolved issues in legacy lock firmware, including board-to-board communication, flash memory layout, and a field database migration. Tuned low-level RF antenna registers, reducing credential programming failures from about 75% to under 5% in lab testing. Debugged ARM Cortex-M systems using Keil, JTAG, and an oscilloscope.</p>
       </div>
     </article>
     <article class="card">
@@ -124,14 +124,14 @@
       <div class="body">
         <h3>Sound Engineering Intern</h3>
         <div class="meta">Roxy Theatre &middot; May 2026 &ndash; present</div>
-        <p>Set up shows, build multistage effects chains and mix live.</p>
+        <p>Set up shows, build multistage effects chains, and mix live sound.</p>
       </div>
     </article>
     <article class="card">
       <div class="body">
         <h3>Electrical and Software</h3>
         <div class="meta">Formula SAE, Colorado School of Mines &middot; Aug 2025 &ndash; present</div>
-        <p>Team lead for the autonomous timing gate software. Built the car's live telemetry system, worked on CAN data compression, and build wiring harnesses and custom PCBs in Altium.</p>
+        <p>Team lead for the autonomous timing gate software. Built the car's live telemetry system, worked on CAN data compression, and design wiring harnesses and custom PCBs in Altium.</p>
       </div>
     </article>
   </div>
@@ -144,7 +144,7 @@
   </dl>
 
   <footer>
-    <span>Outside of engineering I play electric and acoustic guitar, viola and electric violin.</span>
+    <span>Outside of engineering, I play electric and acoustic guitar, viola, and electric violin.</span>
     <span class="small">&copy; 2026 Keegan Allen</span>
   </footer>
 

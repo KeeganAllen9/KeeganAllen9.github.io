@@ -24,27 +24,27 @@
 
   <div class="article">
 
-  <p>This is a stereo delay and chorus pedal that I'm designing and building as much of myself as I reasonably can, from the DSP firmware to the PCB to the enclosure. I wanted something that works for quick bedroom playing off a battery, but that's also practical for someone running it on a full pedalboard at a real gig.</p>
+  <p>This is a stereo delay and chorus pedal that I am designing and building as much of myself as is practical, from the DSP firmware to the PCB and enclosure. The goal is a pedal that works for quick practice at home on battery power, while still being practical on a full pedalboard in a professional setting.</p>
 
   <h2>DSP</h2>
-  <p>All of the audio processing happens in firmware on the STM32H743, in real time at 48 kHz and 24-bit. Both effects are built on delay lines that live in internal SRAM, which is why one of the hard requirements is half a megabyte of RAM in a single continuous block. The chorus is a short delay line modulated by an LFO, and the delay is a much longer line with feedback. The input is mono and the output is stereo.</p>
+  <p>All audio processing runs in firmware on the STM32H743, in real time at 48 kHz and 24-bit. Both effects are built on delay lines stored in internal SRAM, which is why one of the core requirements is half a megabyte of RAM in a single continuous block. The chorus uses a short delay line modulated by an LFO, and the delay uses a much longer line with feedback. The pedal takes a mono input and produces a stereo output.</p>
 
   <h2>Requirements</h2>
-  <p>I wrote the requirements out in terms of what the pedal shall, should and may do.</p>
+  <p>I defined the requirements in terms of what the pedal shall, should, and may do.</p>
   <ul>
-    <li><b>Shall</b> have half a megabyte of SRAM in one continuous block for delay buffers, 48 kHz 24-bit audio in and out, mono in and stereo out, negligible ground noise, a battery that charges from any USB-C charger, the ability to charge and play at the same time, and a low battery indicator.</li>
-    <li><b>Should</b> last 10+ hours on a charge.</li>
-    <li><b>May</b> have a USB-C data connection to a compute module later on.</li>
+    <li><b>Shall</b> have half a megabyte of SRAM in one continuous block for delay buffers, 48 kHz 24-bit audio in and out, mono input and stereo output, negligible ground noise, a battery that charges from any USB-C charger, the ability to charge and play at the same time, and a low battery indicator.</li>
+    <li><b>Should</b> last 10+ hours on a single charge.</li>
+    <li><b>May</b> support a USB-C data connection to a compute module in the future.</li>
   </ul>
-  <p>The first version of the spec called for 96 kHz, which I later brought down to 48 kHz.</p>
+  <p>The original specification called for 96 kHz, which I later reduced to 48 kHz.</p>
 
   <h2>Hardware</h2>
-  <p>The production board uses the 100-pin STM32H743VIT6, and I'm prototyping on a 144-pin Nucleo with the ZI variant of the same chip. I looked at adding about 4 MB of external RAM at one point, but decided to stick with the internal RAM.</p>
-  <p>For the codec I went with the WM8904 (QFN-32). I dropped the WM8731 since it's deprecated and DigiKey doesn't sell it, and passed on the PCM3060 because it needs a 5 V analog rail. I'm soldering the QFN myself. Audio runs over SAI1 with a 24.576 MHz clock.</p>
-  <p>Power comes in two ways that both feed the same charger IC, USB-C for charging at home and a standard 9V barrel jack for pedalboard power.</p>
+  <p>The production board uses the 100-pin STM32H743VIT6, and I am prototyping on a 144-pin Nucleo board with the ZI variant of the same chip. I considered adding about 4 MB of external RAM, but decided to stay with the internal RAM.</p>
+  <p>For the codec, I chose the WM8904 (QFN-32). I ruled out the WM8731 because it is deprecated and no longer sold by DigiKey, and the PCM3060 because it requires a 5 V analog rail. I am hand-soldering the QFN package myself. Audio runs over SAI1 with a 24.576 MHz clock.</p>
+  <p>Power comes from two sources that both feed the same charger IC, USB-C for charging at home and a standard 9V barrel jack for pedalboard power.</p>
 
   <h2>Enclosure</h2>
-  <p>Standard metal hobby boxes are pretty boring, so the enclosure is going to be 3D printed in the shape of a regular commercial pedal, then sanded and painted. I also dropped the digital display I originally planned. I like the simple look of vintage pedals, and this one is meant to be a straightforward standalone pedal.</p>
+  <p>Rather than a standard metal hobby box, the enclosure will be 3D printed in the shape of a typical commercial pedal, then sanded and painted. I also dropped the digital display I had originally planned, since I prefer the simple look of vintage pedals and want this to be a straightforward standalone pedal.</p>
 
   <div class="stack">STM32H7 / C / DSP / Altium / 3D printing</div>
   </div>
@@ -71,7 +71,7 @@
   <script>window.addEventListener("load",()=>document.querySelectorAll(".photos").forEach(s=>{if(!s.querySelector("figure"))s.remove()}))</script>
 
   <footer>
-    <span>Outside of engineering I play electric and acoustic guitar, viola and electric violin.</span>
+    <span>Outside of engineering, I play electric and acoustic guitar, viola, and electric violin.</span>
     <span class="small">&copy; 2026 Keegan Allen</span>
   </footer>
 

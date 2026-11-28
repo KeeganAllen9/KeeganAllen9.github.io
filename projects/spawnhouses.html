@@ -24,20 +24,20 @@
 
   <div class="article">
 
-  <p>SpawnHouses is a mod for Terraria built on tModLoader, and it has over 325,000 downloads. A lot of the fun for me was the user experience. I wanted everything to feel seamless and polished, so it fits in like it was always part of the game instead of feeling bolted on.</p>
+  <p>SpawnHouses is a mod for Terraria built on tModLoader, with over 325,000 downloads. A major focus for me was the user experience. I wanted every part of the mod to feel seamless and polished, so that it fits in as if it were part of the original game.</p>
 
   <h2>Procedural generation</h2>
-  <p>Structures aren't just fixed buildings dropped into the world. The first system builds what I call structure chains, which is modular, constraint-based generation. Pieces snap together at connection points, chosen with weighted randomness, while the generator keeps the total cost inside a budget, keeps branch lengths within limits, and checks bounding boxes so nothing overlaps. It retries until it finds a layout that satisfies everything, then prunes any dead-end hallways. Gaps between pieces get spanned by generated bridges, including parabolic ones.</p>
-  <p>The newer system goes further, with fully procedural, parameter-driven buildings. A layout is generated from a set of parameters and split into rooms, and then each component (floors, walls, roofs, stairways and gaps) is built by its own generator.</p>
+  <p>Structures are not simply fixed buildings placed into the world. The first system builds what I call structure chains, a modular, constraint-based approach to generation. Pieces connect at defined connection points and are selected with weighted randomness, while the generator keeps the total cost within a budget, keeps branch lengths within limits, and checks bounding boxes to prevent overlap. It retries until it finds a layout that satisfies every constraint, then prunes any dead-end hallways. Gaps between pieces are spanned by generated bridges, including parabolic ones.</p>
+  <p>The newer system goes further with fully procedural, parameter-driven buildings. A layout is generated from a set of parameters and divided into rooms, and each component (floors, walls, roofs, stairways, and gaps) is then built by its own generator.</p>
 
   <h2>Camera system</h2>
-  <p>The mod has its own camera system with smooth transitions and zoom control. Moves blend together using Hermite spline interpolation, so if one camera move interrupts another the velocity stays continuous and there's no jerk. Long distances use a teleport cut instead of a really long pan. Getting it solid took some real debugging, including NaN crashes, clamping delta time, and zoom velocity spikes.</p>
+  <p>The mod includes a custom camera system with smooth transitions and zoom control. Movements are blended using Hermite spline interpolation, so when one camera movement interrupts another, the velocity remains continuous and there is no visible jerk. Long distances use a teleport cut instead of an extended pan. Making the system robust required working through issues such as NaN crashes, delta time clamping, and zoom velocity spikes.</p>
 
   <h2>Custom rendering</h2>
-  <p>I also wrote a tile and wall rendering system that runs outside the game's normal tilemap. That meant dealing with texture loading timing, and replicating the game's paint colors in HSL with tunable constants for regular, deep, shade and negative paints. For tile framing, it borrows a scratch region of the live world so the game's own framing logic does the work automatically.</p>
+  <p>I also wrote a tile and wall rendering system that operates outside the game's standard tilemap. This involved handling texture loading timing and replicating the game's paint colors in HSL, with tunable constants for regular, deep, shade, and negative paints. For tile framing, the system uses a scratch region of the live world so that the game's own framing logic handles it automatically.</p>
 
   <h2>Analytics</h2>
-  <p>To see how people actually use it, the mod reports engagement to a <a href="analytics-server.html">self-hosted analytics server</a> I built and run on AWS.</p>
+  <p>To understand how players use the mod, it reports engagement data to a <a href="analytics-server.html">self-hosted analytics server</a> that I built and run on AWS.</p>
 
   <div class="stack">C# / procedural generation / rendering / UX</div>
   </div>
@@ -64,7 +64,7 @@
   <script>window.addEventListener("load",()=>document.querySelectorAll(".photos").forEach(s=>{if(!s.querySelector("figure"))s.remove()}))</script>
 
   <footer>
-    <span>Outside of engineering I play electric and acoustic guitar, viola and electric violin.</span>
+    <span>Outside of engineering, I play electric and acoustic guitar, viola, and electric violin.</span>
     <span class="small">&copy; 2026 Keegan Allen</span>
   </footer>
 
