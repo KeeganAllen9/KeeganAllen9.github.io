@@ -26,6 +26,10 @@
 
   <p>SpawnHouses is a mod for Terraria built on tModLoader, and it has over 325,000 downloads. A lot of the fun for me was the user experience. I wanted everything to feel seamless and polished, so it fits in like it was always part of the game instead of feeling bolted on.</p>
 
+  <h2>Procedural generation</h2>
+  <p>Structures aren't just fixed buildings dropped into the world. The first system builds what I call structure chains, which is modular, constraint-based generation. Pieces snap together at connection points, chosen with weighted randomness, while the generator keeps the total cost inside a budget, keeps branch lengths within limits, and checks bounding boxes so nothing overlaps. It retries until it finds a layout that satisfies everything, then prunes any dead-end hallways. Gaps between pieces get spanned by generated bridges, including parabolic ones.</p>
+  <p>The newer system goes further, with fully procedural, parameter-driven buildings. A layout is generated from a set of parameters and split into rooms, and then each component (floors, walls, roofs, stairways and gaps) is built by its own generator.</p>
+
   <h2>Camera system</h2>
   <p>The mod has its own camera system with smooth transitions and zoom control. Moves blend together using Hermite spline interpolation, so if one camera move interrupts another the velocity stays continuous and there's no jerk. Long distances use a teleport cut instead of a really long pan. Getting it solid took some real debugging, including NaN crashes, clamping delta time, and zoom velocity spikes.</p>
 
@@ -35,7 +39,7 @@
   <h2>Analytics</h2>
   <p>To see how people actually use it, the mod reports engagement to a <a href="analytics-server.html">self-hosted analytics server</a> I built and run on AWS.</p>
 
-  <div class="stack">C# / rendering / UX</div>
+  <div class="stack">C# / procedural generation / rendering / UX</div>
   </div>
 
   <section class="photos">

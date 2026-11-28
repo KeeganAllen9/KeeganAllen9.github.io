@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local AI setup | Keegan Allen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="page">
+
+  <a class="back" href="../index.html">&larr; Keegan Allen</a>
+
+  <div class="proj-head">
+    <h1>Local AI setup</h1>
+    <div class="line"></div>
+    <div class="meta">home lab</div>
+  </div>
+
+  <img class="cover" src="../images/local-ai/cover.jpg" alt="Local AI setup" onerror="this.remove()">
+
+  <div class="article">
+
+  <p>I run my own local language models on my old desktop, which has an RTX 2070 Super, and use them from my laptop. It started as a way to have a fast assistant that runs entirely on my own hardware, and it's grown into a small home lab.</p>
+
+  <h2>Models and hardware</h2>
+  <p>The desktop runs Ollama with Qwen 3.5 9B, which is fast enough on the 2070 Super to answer in a few seconds. Speed matters a lot to me here, so I've tried and dropped models that were too heavy. Gemma 4 26B pushed my laptop's memory to 98% and made the whole system sluggish. The laptop is connected to the desktop over Tailscale, so I can use the bigger model from anywhere, and the laptop keeps a small 2B model and an embedding model locally.</p>
+
+  <h2>Agent and tools</h2>
+  <p>On top of the models I wrote my own agent and an MCP tool server, so the model can do real work with the files on my computer instead of being sandboxed. I use Witsy as the chat front end.</p>
+
+  <h2>Approval checking</h2>
+  <p>Since the agent has real access, actions go through an approval step. That checking used to run on a 2B model, and now runs on a dedicated AgentDoG 0.8B guard model that I serve from the desktop on its own port.</p>
+
+  <h2>Search</h2>
+  <p>The desktop also runs an embedding model server, which is what lets the local models index and search through my files.</p>
+
+  <h2>Working alongside Claude</h2>
+  <p>I also set up a plugin so Claude can hand bulk work like reading lots of files, indexing folders and searching to my local models, and only use the cloud model for the parts that actually need it.</p>
+
+  <h2>Things I tried</h2>
+  <p>Ollama's Vulkan backend kept crashing on my laptop's integrated GPU, so I tried running models through OpenVINO Model Server instead. I've since gone back to Ollama and moved the heavier work to the desktop.</p>
+
+  <div class="stack">Ollama / Python / MCP / Tailscale</div>
+  </div>
+
+  <section class="photos">
+  <h2>Photos</h2>
+  <!-- Drop 01.jpg, 02.jpg ... 12.jpg into images/local-ai/ and they show up here.
+       Write a caption inside the matching figcaption if you want one. -->
+  <div class="gallery">
+    <figure><a href="../images/local-ai/01.jpg" target="_blank"><img src="../images/local-ai/01.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/local-ai/02.jpg" target="_blank"><img src="../images/local-ai/02.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/local-ai/03.jpg" target="_blank"><img src="../images/local-ai/03.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/local-ai/04.jpg" target="_blank"><img src="../images/local-ai/04.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/local-ai/05.jpg" target="_blank"><img src="../images/local-ai/05.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/local-ai/06.jpg" target="_blank"><img src="../images/local-ai/06.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/local-ai/07.jpg" target="_blank"><img src="../images/local-ai/07.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/local-ai/08.jpg" target="_blank"><img src="../images/local-ai/08.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/local-ai/09.jpg" target="_blank"><img src="../images/local-ai/09.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/local-ai/10.jpg" target="_blank"><img src="../images/local-ai/10.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/local-ai/11.jpg" target="_blank"><img src="../images/local-ai/11.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+    <figure><a href="../images/local-ai/12.jpg" target="_blank"><img src="../images/local-ai/12.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
+  </div>
+  </section>
+  <script>window.addEventListener("load",()=>document.querySelectorAll(".photos").forEach(s=>{if(!s.querySelector("figure"))s.remove()}))</script>
+
+  <footer>
+    <span>Outside of engineering I play electric and acoustic guitar, viola and electric violin.</span>
+    <span class="small">&copy; 2026 Keegan Allen</span>
+  </footer>
+
+</div>
+</body>
+</html>

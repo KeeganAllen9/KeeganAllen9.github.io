@@ -1,6 +1,6 @@
 Photos for the site.
 
-Each project has its own folder (pedal, spawnhouses, fsae-telemetry, analytics-server, tmodloader).
+Each project has its own folder (pedal, spawnhouses, analytics-server, tmodloader, discord-bots, fsae-telemetry, local-ai).
 
 - cover.jpg shows on the home page card and at the top of the project page
 - 01.jpg to 12.jpg fill the photo gallery on the project page, in order

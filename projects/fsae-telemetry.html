@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Timing gates and telemetry | Keegan Allen</title>
+<title>Live telemetry | Keegan Allen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -15,27 +15,30 @@
   <a class="back" href="../index.html">&larr; Keegan Allen</a>
 
   <div class="proj-head">
-    <h1>Timing gates and telemetry</h1>
+    <h1>Live telemetry</h1>
     <div class="line"></div>
     <div class="meta">Formula SAE</div>
   </div>
 
-  <img class="cover" src="../images/fsae-telemetry/cover.jpg" alt="Timing gates and telemetry" onerror="this.remove()">
+  <img class="cover" src="../images/fsae-telemetry/cover.jpg" alt="Live telemetry" onerror="this.remove()">
 
   <div class="article">
 
-  <p>I'm on the electrical and software side of Colorado School of Mines Formula SAE.</p>
+  <p>I'm on the electrical and software side of Colorado School of Mines Formula SAE, and I've worked on a few separate projects there.</p>
+
+  <h2>Live telemetry</h2>
+  <p>I built our live telemetry system end to end, on both the car side and the receiving side. On the car, the STM-based boards put their data on the CAN bus, and a Teensy collects it and sends it out over an XBee radio. On the other end, a second XBee feeds a Raspberry Pi, which decodes everything using the car's DBC file and processes it.</p>
+
+  <h2>CAN data compression</h2>
+  <p>Separately, I worked on compressing data from the car's CAN bus.</p>
 
   <h2>Autonomous timing gates</h2>
   <p>I lead a team of three writing the software for our autonomous timing gates.</p>
 
-  <h2>Telemetry</h2>
-  <p>I work on compressing data from the car's CAN bus so it can be sent over an RF transceiver as live telemetry.</p>
-
   <h2>Harnesses and PCBs</h2>
   <p>I also build wiring harnesses and design custom PCBs in Altium for the car.</p>
 
-  <div class="stack">CAN / RF / Altium</div>
+  <div class="stack">Teensy / XBee / CAN / Raspberry Pi / DBC</div>
   </div>
 
   <section class="photos">

@@ -36,8 +36,8 @@
       <div class="body">
         <h3><a href="projects/pedal.html">Digital guitar pedal</a></h3>
         <div class="meta">in progress</div>
-        <p>A stereo delay and chorus pedal I'm designing from the ground up, PCB and enclosure included. It runs on an STM32H743 with a WM8904 codec at 48 kHz and 24-bit, with about half a megabyte of internal SRAM set aside for the delay buffers. It runs off an internal battery that charges over USB-C, and also has a 9V barrel jack so it can sit on a normal pedalboard.</p>
-        <div class="stack">STM32H7 / C / Altium / 3D printing</div>
+        <p>A stereo delay and chorus pedal built around real-time DSP that I'm writing myself on an STM32H743. Audio runs through a WM8904 codec at 48 kHz and 24-bit, and about half a megabyte of internal SRAM holds the delay lines for both effects. I'm designing the PCB, the power system and a 3D-printed enclosure around it too.</p>
+        <div class="stack">STM32H7 / C / DSP / Altium / 3D printing</div>
         <div class="more">read more &rarr;</div>
       </div>
     </article>
@@ -47,19 +47,8 @@
       <div class="body">
         <h3><a href="projects/spawnhouses.html">SpawnHouses</a></h3>
         <div class="meta">C# game mod &middot; 325k+ downloads &middot; <a href="https://github.com/CornHusker89/SpawnHouses-Tmod">source</a></div>
-        <p>A tModLoader mod with over 325,000 downloads. A lot of the fun for me was the user experience, making everything feel seamless and polished so it fits in like it was always part of the game. On the technical side, the parts I'm happiest with are a camera system that blends between moves with Hermite splines, and a tile renderer that works outside the game's normal tilemap.</p>
-        <div class="stack">C# / rendering / UX</div>
-        <div class="more">read more &rarr;</div>
-      </div>
-    </article>
-
-    <article class="card">
-      <img src="images/fsae-telemetry/cover.jpg" alt="Timing gates and telemetry" onerror="this.remove()">
-      <div class="body">
-        <h3><a href="projects/fsae-telemetry.html">Timing gates and telemetry</a></h3>
-        <div class="meta">Formula SAE</div>
-        <p>I lead a team of three writing the software for our autonomous timing gates. I also work on compressing CAN bus data so it can be sent back over an RF transceiver as live telemetry, and I build wiring harnesses and custom PCBs for the car.</p>
-        <div class="stack">CAN / RF / Altium</div>
+        <p>A tModLoader mod with over 325,000 downloads. The parts I'm happiest with are the procedural generation, which builds structures out of modular pieces under cost and space constraints, a seamless and polished user experience, and a custom camera and tile renderer.</p>
+        <div class="stack">C# / procedural generation / rendering / UX</div>
         <div class="more">read more &rarr;</div>
       </div>
     </article>
@@ -80,8 +69,41 @@
       <div class="body">
         <h3><a href="projects/tmodloader.html">tModLoader contribution</a></h3>
         <div class="meta">open source &middot; <a href="https://github.com/tModLoader/tModLoader/pull/4574">merged PR</a></div>
-        <p>tModLoader is the modding framework for Terraria, with nearly 300 contributors, about 5,800 stars on GitHub and a peak of almost 79,000 players at once on Steam. My merged PR adds a check for broken tModLoader methods when mod assemblies are verified.</p>
+        <p>A contribution to tModLoader itself, the open-source framework that every Terraria mod runs on. My merged PR adds a check for broken tModLoader methods when mod assemblies are verified.</p>
         <div class="stack">C# / open source</div>
+        <div class="more">read more &rarr;</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="images/discord-bots/cover.jpg" alt="Discord bots" onerror="this.remove()">
+      <div class="body">
+        <h3><a href="projects/discord-bots.html">Discord bots</a></h3>
+        <div class="meta">self-hosted</div>
+        <p>I've made a whole bunch of Discord bots, all deployed and running on my own Raspberry Pi.</p>
+        <div class="stack">Python / Raspberry Pi</div>
+        <div class="more">read more &rarr;</div>
+      </div>
+    </article>
+
+    <article class="card wide">
+      <img src="images/fsae-telemetry/cover.jpg" alt="Live telemetry" onerror="this.remove()">
+      <div class="body">
+        <h3><a href="projects/fsae-telemetry.html">Live telemetry</a></h3>
+        <div class="meta">Formula SAE</div>
+        <p>Full stack live telemetry for our Formula SAE car. The STM-based boards on the car share data over CAN, a Teensy collects it and sends it out over an XBee radio, and on the other end a Raspberry Pi receives it through a second XBee and decodes it with the car's DBC file. I also lead the team writing our timing gate software, and worked on CAN data compression as a separate project.</p>
+        <div class="stack">Teensy / XBee / CAN / Raspberry Pi / DBC</div>
+        <div class="more">read more &rarr;</div>
+      </div>
+    </article>
+
+    <article class="card wide flip">
+      <img src="images/local-ai/cover.jpg" alt="Local AI setup" onerror="this.remove()">
+      <div class="body">
+        <h3><a href="projects/local-ai.html">Local AI setup</a></h3>
+        <div class="meta">home lab</div>
+        <p>I run local language models on my old desktop's RTX 2070 Super and use them from my laptop over Tailscale. I wrote my own agent and tool server so the model can actually work with files on my computer, with a small guard model approving actions before they run, plus an embedding server for search.</p>
+        <div class="stack">Ollama / Python / MCP / Tailscale</div>
         <div class="more">read more &rarr;</div>
       </div>
     </article>
@@ -109,7 +131,7 @@
       <div class="body">
         <h3>Electrical and Software</h3>
         <div class="meta">Formula SAE, Colorado School of Mines &middot; Aug 2025 &ndash; present</div>
-        <p>Team lead for the autonomous timing gate software. Work on CAN telemetry over RF, wiring harnesses and custom PCBs in Altium.</p>
+        <p>Team lead for the autonomous timing gate software. Built the car's live telemetry system, worked on CAN data compression, and build wiring harnesses and custom PCBs in Altium.</p>
       </div>
     </article>
   </div>
