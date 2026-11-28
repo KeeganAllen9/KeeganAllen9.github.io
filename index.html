@@ -64,6 +64,8 @@
     .card.wide { flex-direction: row; }
     .card.wide img { width: 50%; aspect-ratio: auto; min-height: 320px; border-bottom: 0; border-right: 1px solid var(--rule); }
     .card.wide .body p { max-width: 900px; }
+    .card.wide.flip { flex-direction: row-reverse; }
+    .card.wide.flip img { border-right: 0; border-left: 1px solid var(--rule); }
   }
   .card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--rule); }
   .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
@@ -114,6 +116,16 @@
       </div>
     </article>
 
+    <article class="card wide flip">
+      <img src="images/spawnhouses.jpg" alt="SpawnHouses screenshot" onerror="this.remove()">
+      <div class="body">
+        <h3>SpawnHouses</h3>
+        <div class="meta">C# game mod &middot; 325k+ downloads &middot; <a href="https://github.com/CornHusker89/SpawnHouses-Tmod">source</a></div>
+        <p>A tModLoader mod with over 325,000 downloads. A lot of the fun for me was the user experience, making everything feel seamless and polished so it fits in like it was always part of the game. On the technical side, the parts I'm happiest with are a camera system that blends between moves with Hermite splines so it stays smooth when interrupted, and a tile renderer that works outside the game's normal tilemap.</p>
+        <div class="stack">C# / rendering / UX</div>
+      </div>
+    </article>
+
     <article class="card">
       <img src="images/fsae.jpg" alt="Formula SAE car" onerror="this.remove()">
       <div class="body">
@@ -125,22 +137,22 @@
     </article>
 
     <article class="card">
-      <img src="images/spawnhouses.jpg" alt="SpawnHouses screenshot" onerror="this.remove()">
+      <img src="images/analytics.jpg" alt="Analytics server dashboard" onerror="this.remove()">
       <div class="body">
-        <h3>SpawnHouses</h3>
-        <div class="meta">C# game mod &middot; <a href="https://github.com/CornHusker89/SpawnHouses-Tmod">source</a></div>
-        <p>A tModLoader mod. The parts I'm happiest with are a camera system that blends between moves with Hermite splines so it stays smooth when interrupted, and a tile renderer that works outside the game's normal tilemap.</p>
-        <div class="stack">C# / rendering</div>
+        <h3>Self-hosted analytics server</h3>
+        <div class="meta">for SpawnHouses</div>
+        <p>Tracks how players engage with SpawnHouses. It's a web API I host myself on AWS, and I set up the networking for the full stack, with Flask served through Waitress behind nginx.</p>
+        <div class="stack">Python / Flask / Waitress / nginx / AWS</div>
       </div>
     </article>
 
     <article class="card">
-      <img src="images/analytics.jpg" alt="Analytics server dashboard" onerror="this.remove()">
+      <img src="images/tmodloader.jpg" alt="tModLoader" onerror="this.remove()">
       <div class="body">
-        <h3>Self-hosted analytics server</h3>
-        <div class="meta">Python</div>
-        <p>A Python web server I wrote and host myself for collecting and viewing analytics. Alongside that, I've contributed to a large open-source project and written a C# extension with over 300k users.</p>
-        <div class="stack">Python / self-hosting</div>
+        <h3>tModLoader contribution</h3>
+        <div class="meta">open source &middot; <a href="https://github.com/tModLoader/tModLoader/pull/4574">merged PR</a></div>
+        <p>tModLoader is the modding framework for Terraria, with nearly 300 contributors, about 5,800 stars on GitHub and a peak of almost 79,000 players at once on Steam. Every change goes through review, since anything that breaks ships to every player and every mod. My merged PR adds a check for broken tModLoader methods when mod assemblies are verified.</p>
+        <div class="stack">C# / open source</div>
       </div>
     </article>
 
