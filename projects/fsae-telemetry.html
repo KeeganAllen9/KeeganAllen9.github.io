@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live telemetry | Keegan Allen</title>
-<meta name="description" content="A full-stack live telemetry system for our car. Boards on the car share data over CAN, a Teensy collects it and sends it over an XBee radio, and a Raspberry Pi on the receiving end takes it in through a second XBee and decodes it using the car&#x27;s DBC file. I also wrote the two-way XBee library both ends use.">
+<meta name="description" content="A full-stack telemetry system for our car. A Teensy collects everything on the CAN bus, logs all of it to an SD card in a compact binary format, and sends part of it live over an XBee radio. On the receiving end, a Raspberry Pi decodes the data using the car&#x27;s DBC file and hands it to our data pipeline, where it ends up in Grafana. I also wrote the two-way XBee library both ends use.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Keegan Allen">
 <meta property="og:title" content="Live telemetry | Keegan Allen">
-<meta property="og:description" content="A full-stack live telemetry system for our car. Boards on the car share data over CAN, a Teensy collects it and sends it over an XBee radio, and a Raspberry Pi on the receiving end takes it in through a second XBee and decodes it using the car&#x27;s DBC file. I also wrote the two-way XBee library both ends use.">
+<meta property="og:description" content="A full-stack telemetry system for our car. A Teensy collects everything on the CAN bus, logs all of it to an SD card in a compact binary format, and sends part of it live over an XBee radio. On the receiving end, a Raspberry Pi decodes the data using the car&#x27;s DBC file and hands it to our data pipeline, where it ends up in Grafana. I also wrote the two-way XBee library both ends use.">
 <meta property="og:url" content="https://keeganallen9.github.io/projects/fsae-telemetry.html">
 <meta property="og:image" content="https://keeganallen9.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Live telemetry | Keegan Allen">
-<meta name="twitter:description" content="A full-stack live telemetry system for our car. Boards on the car share data over CAN, a Teensy collects it and sends it over an XBee radio, and a Raspberry Pi on the receiving end takes it in through a second XBee and decodes it using the car&#x27;s DBC file. I also wrote the two-way XBee library both ends use.">
+<meta name="twitter:description" content="A full-stack telemetry system for our car. A Teensy collects everything on the CAN bus, logs all of it to an SD card in a compact binary format, and sends part of it live over an XBee radio. On the receiving end, a Raspberry Pi decodes the data using the car&#x27;s DBC file and hands it to our data pipeline, where it ends up in Grafana. I also wrote the two-way XBee library both ends use.">
 <meta name="twitter:image" content="https://keeganallen9.github.io/og-image.png">
 <meta name="theme-color" content="#14121b">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
@@ -42,18 +42,23 @@
 
   <div class="article">
 
-  <p>I built our live telemetry system end to end, covering both the car and the receiving side.</p>
+  <p>I built our telemetry system end to end, covering both the car and the receiving side, so the team can see what the car is doing while it is on track and still have the full data set afterward.</p>
 
   <figure class="fig"><a href="../images/fsae-telemetry/diagram.png" target="_blank"><img src="../images/fsae-telemetry/diagram.png" alt="Data path from the boards on the car to the receiving station." loading="lazy"></a><figcaption>Data path from the boards on the car to the receiving station.</figcaption></figure>
 
   <h2>On the car</h2>
-  <p>Our STM-based boards and the car's MoTeC ECU publish their data on the CAN bus. A Teensy collects that data and transmits it over an XBee radio.</p>
+  <p>Our STM-based boards and the car's MoTeC ECU publish their data on the CAN bus. A Teensy listens to every message on the bus and handles it in two ways.</p>
+  <ul>
+    <li>All of the data goes into the compact binary format from my <a href="can-compression.html">CAN data logging</a> project and is written to an SD card, so the full data set is available after a session.</li>
+    <li>A portion of the data is sent live over an XBee radio, since the radio link has far less bandwidth than the CAN bus.</li>
+  </ul>
 
   <h2>Receiving side</h2>
-  <p>On the receiving end, a second XBee feeds a Raspberry Pi, which decodes the data using the car's DBC file and processes it.</p>
+  <p>On the receiving end, a second XBee feeds a Raspberry Pi. The Pi reads the incoming frames and decodes each CAN message using the car's DBC file, which turns raw bytes into named signals with the correct scaling and units. It then hands the decoded data off to our data processing pipeline, where it ends up in Grafana.</p>
 
   <h2>XBee library</h2>
-  <p>Both ends use a small library I wrote for our shared codebase. It talks to the XBee in API mode, building and parsing frames directly, and it supports traffic in both directions. Messages are typed as a handshake, a command, or a CAN message, so the receiving station can also send commands back to the car. It avoids the C++ standard library so it fits comfortably on the microcontrollers.</p>
+  <p>Both ends use a library I wrote for our shared codebase. It talks to the XBee in API mode, building and parsing frames directly. Each frame starts with a 0x7E delimiter and ends with a checksum, so a frame corrupted over the air can be detected instead of being decoded as bad data.</p>
+  <p>The library supports traffic in both directions. Messages are typed as a handshake, a command, or a CAN message, so the receiving station can also send commands back to the car. It avoids the C++ standard library so it fits comfortably on the microcontrollers.</p>
 
   <div class="stack">Teensy / C++ / XBee API frames / CAN / Raspberry Pi / DBC</div>
   </div>

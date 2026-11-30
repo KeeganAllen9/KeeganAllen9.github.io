@@ -79,7 +79,7 @@
       <div class="body">
         <h3><a href="projects/fsae-telemetry.html">Live telemetry</a></h3>
         <div class="meta">Formula SAE</div>
-        <p>A full-stack live telemetry system for our car. Boards on the car share data over CAN, a Teensy collects it and sends it over an XBee radio, and a Raspberry Pi on the receiving end takes it in through a second XBee and decodes it using the car's DBC file. I also wrote the two-way XBee library both ends use.</p>
+        <p>A full-stack telemetry system for our car. A Teensy collects everything on the CAN bus, logs all of it to an SD card in a compact binary format, and sends part of it live over an XBee radio. On the receiving end, a Raspberry Pi decodes the data using the car's DBC file and hands it to our data pipeline, where it ends up in Grafana. I also wrote the two-way XBee library both ends use.</p>
         <div class="stack">Teensy / C++ / XBee API frames / CAN / Raspberry Pi / DBC</div>
         <div class="more">read more &rarr;</div>
       </div>

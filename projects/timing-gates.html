@@ -56,7 +56,7 @@
   <p>A run moves from idle to armed to timing, and ends as either complete or aborted. Only the leading edge of each detection is timed. The course is defined as an ordered list of gates that can include the same gate more than once, so a gate can serve as both a split and the finish, and the order can be strict or allow gates to be skipped. After a gate triggers, it is locked out for two seconds so a single pass is not counted twice. If the start or finish gate drops out during a run, the run is aborted rather than reporting a time that cannot be trusted.</p>
 
   <h2>Ground station protocol</h2>
-  <p>The parent talks to the ground station over UART using a small framed protocol that I wrote. Each frame has a start byte, a message type, a length, the payload, and an XOR checksum. Messages cover acknowledgements, pings, status, starting and stopping a run, reporting a completed or aborted run, setting the course configuration, and querying the gates.</p>
+  <p>The parent talks to the ground station over UART using a framed protocol that I wrote. Each frame has a start byte, a message type, a length, the payload, and an XOR checksum. Messages cover acknowledgements, pings, status, starting and stopping a run, reporting a completed or aborted run, setting the course configuration, and querying the gates.</p>
   <p>I also wrote a Python console for the ground station and simulation code for testing it, so the protocol and run logic can be exercised without a full set of gates on a course.</p>
 
   <div class="stack">ESP32-S3 / C++ / wireless / UART protocol / Python</div>
