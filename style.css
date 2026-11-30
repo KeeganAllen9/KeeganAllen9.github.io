@@ -1,6 +1,6 @@
 :root {
     --bg: #14121b;
-    --card: #1a1823;
+    --card: #1c1a27;
     --text: #d9d5e3;
     --bright: #f1eef7;
     --dim: #8c869c;
@@ -39,14 +39,14 @@
   }
   h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
 
-  .grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+  .grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
   @media (min-width: 820px) { .grid { grid-template-columns: repeat(2, 1fr); } }
   .card {
-    background: var(--card); border: 1px solid var(--rule); border-radius: 4px;
+    background: var(--card); border: 1px solid #4a4360; border-radius: 4px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
     display: flex; flex-direction: column; overflow: hidden;
     transition: border-color 0.2s;
   }
-  .card:hover { border-color: rgba(255, 111, 174, 0.45); }
+  .card:hover { border-color: rgba(255, 111, 174, 0.6); }
   .card.wide { grid-column: 1 / -1; }
   @media (min-width: 1100px) {
     .card.wide { flex-direction: row; }
