@@ -117,10 +117,11 @@
     <article class="card">
       <img src="images/harnesses-pcbs/cover.jpg" alt="Harnesses and PCBs" onerror="this.remove()">
       <div class="body">
-        <h3>Harnesses and PCBs</h3>
+        <h3><a href="projects/harnesses-pcbs.html">Harnesses and PCBs</a></h3>
         <div class="meta">Formula SAE</div>
-        <p>I build wiring harnesses for the car and design custom PCBs in Altium.</p>
-        <div class="stack">Altium / wiring harnesses</div>
+        <p>I modeled our connectors in CAD so they could be checked in the car's overall layout, and helped cut, assemble, and twist the harnesses, with the routing kept to the schematics in Altium. On the PCB side, I have mostly worked on bring-up, including Ethernet PHY issues on the car's main compute module and UART issues on a ground station board.</p>
+        <div class="stack">Altium / connector CAD / wiring harnesses / board bring-up</div>
+        <div class="more">read more &rarr;</div>
       </div>
     </article>
 
@@ -154,8 +155,8 @@
       <div class="body">
         <h3><a href="projects/local-ai.html">Local AI setup</a></h3>
         <div class="meta">home lab</div>
-        <p>I run local language models on my previous desktop's RTX 2070 Super and access them from my laptop over Tailscale. I wrote my own agent and tool server so the model can work directly with files on my computer, with a small guard model approving actions before they run, along with an embedding server for search.</p>
-        <div class="stack">Ollama / Python / MCP / Tailscale</div>
+        <p>I run local language models on my previous desktop's RTX 2070 Super and access them from my laptop over Tailscale. I wrote my own agent and tool server so the model can work directly with files on my computer, with a guard model approving actions before they run, an embedding server for search, and a GPU gate that lets an image model share the card with the language model.</p>
+        <div class="stack">Ollama / Python / MCP / Tailscale / SDXL-Turbo</div>
         <div class="more">read more &rarr;</div>
       </div>
     </article>
@@ -169,23 +170,13 @@
         <div class="more">read more &rarr;</div>
       </div>
     </article>
-    <article class="card">
+    <article class="card wide">
       <img src="images/analytics-server/cover.jpg" alt="Self-hosted analytics server" onerror="this.remove()">
       <div class="body">
         <h3><a href="projects/analytics-server.html">Self-hosted analytics server</a></h3>
-        <div class="meta">for SpawnHouses</div>
-        <p>Tracks player engagement with SpawnHouses through a web API that I host on AWS. I set up the networking for the full stack, with Flask served through Waitress behind nginx.</p>
+        <div class="meta">for SpawnHouses &middot; 2024 to 2025</div>
+        <p>Tracked player engagement with SpawnHouses through a web API that I hosted on AWS. I set up the networking for the full stack, with Flask served through Waitress behind nginx.</p>
         <div class="stack">Python / Flask / Waitress / nginx / AWS</div>
-        <div class="more">read more &rarr;</div>
-      </div>
-    </article>
-    <article class="card">
-      <img src="images/tmodloader/cover.jpg" alt="tModLoader contribution" onerror="this.remove()">
-      <div class="body">
-        <h3><a href="projects/tmodloader.html">tModLoader contribution</a></h3>
-        <div class="meta">open source &middot; <a href="https://github.com/tModLoader/tModLoader/pull/4574">merged PR</a></div>
-        <p>A contribution to tModLoader, the open-source framework that every Terraria mod is built on. My merged pull request adds a check for broken tModLoader methods when mod assemblies are verified.</p>
-        <div class="stack">C# / open source</div>
         <div class="more">read more &rarr;</div>
       </div>
     </article>

@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Local AI setup | Keegan Allen</title>
-<meta name="description" content="I run local language models on my previous desktop&#x27;s RTX 2070 Super and access them from my laptop over Tailscale. I wrote my own agent and tool server so the model can work directly with files on my computer, with a small guard model approving actions before they run, along with an embedding server for search.">
+<meta name="description" content="I run local language models on my previous desktop&#x27;s RTX 2070 Super and access them from my laptop over Tailscale. I wrote my own agent and tool server so the model can work directly with files on my computer, with a guard model approving actions before they run, an embedding server for search, and a GPU gate that lets an image model share the card with the language model.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Keegan Allen">
 <meta property="og:title" content="Local AI setup | Keegan Allen">
-<meta property="og:description" content="I run local language models on my previous desktop&#x27;s RTX 2070 Super and access them from my laptop over Tailscale. I wrote my own agent and tool server so the model can work directly with files on my computer, with a small guard model approving actions before they run, along with an embedding server for search.">
+<meta property="og:description" content="I run local language models on my previous desktop&#x27;s RTX 2070 Super and access them from my laptop over Tailscale. I wrote my own agent and tool server so the model can work directly with files on my computer, with a guard model approving actions before they run, an embedding server for search, and a GPU gate that lets an image model share the card with the language model.">
 <meta property="og:url" content="https://keeganallen9.github.io/projects/local-ai.html">
 <meta property="og:image" content="https://keeganallen9.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Local AI setup | Keegan Allen">
-<meta name="twitter:description" content="I run local language models on my previous desktop&#x27;s RTX 2070 Super and access them from my laptop over Tailscale. I wrote my own agent and tool server so the model can work directly with files on my computer, with a small guard model approving actions before they run, along with an embedding server for search.">
+<meta name="twitter:description" content="I run local language models on my previous desktop&#x27;s RTX 2070 Super and access them from my laptop over Tailscale. I wrote my own agent and tool server so the model can work directly with files on my computer, with a guard model approving actions before they run, an embedding server for search, and a GPU gate that lets an image model share the card with the language model.">
 <meta name="twitter:image" content="https://keeganallen9.github.io/og-image.png">
 <meta name="theme-color" content="#14121b">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
@@ -58,6 +58,10 @@
   <h2>Search</h2>
   <p>The desktop also runs an embedding model server, which allows the local models to index and search my files.</p>
 
+  <h2>Sharing the GPU</h2>
+  <p>The desktop also runs an image model, SDXL-Turbo, which does not fit in the 2070 Super's 8 GB of VRAM alongside the 9B language model. To let the two share the card, I set up a gate that sits in front of Ollama on its usual port, so every app keeps using the same address. Normally it passes requests straight through. When a batch of image jobs arrives, it lets any running request finish and holds new ones instead of letting them fail. It then unloads the 9B and renders the whole batch in a separate process, so all of the image model's VRAM is freed when that process exits. Finally, it loads the 9B back with the same settings and releases the held requests.</p>
+  <p>The main use so far is a recipe site, where a job on the desktop reads recipe photos with the 9B model and touches up the dish photos with the image model. In testing, a chat sent in the middle of a batch waited about 85 seconds and was answered right after the 9B came back.</p>
+
   <h2>Working alongside Claude</h2>
   <p>I also set up a plugin that lets Claude delegate bulk work, such as reading large numbers of files, indexing folders, and searching, to my local models, so the cloud model is only used where it is actually needed.</p>
 
@@ -67,7 +71,7 @@
   <h2>Things I tried</h2>
   <p>Ollama's Vulkan backend repeatedly crashed on my laptop's integrated GPU, so I tested OpenVINO Model Server as an alternative. I have since returned to Ollama and moved the heavier workloads to the desktop.</p>
 
-  <div class="stack">Ollama / Python / MCP / Tailscale</div>
+  <div class="stack">Ollama / Python / MCP / Tailscale / SDXL-Turbo</div>
   </div>
 
 

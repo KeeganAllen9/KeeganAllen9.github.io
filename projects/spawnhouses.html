@@ -44,20 +44,12 @@
 
   <p>SpawnHouses is a mod for Terraria built on tModLoader, with over 325,000 downloads. A major focus for me was the user experience. I wanted every part of the mod to feel seamless and polished, so that it fits in as if it were part of the original game.</p>
 
-  <figure class="fig"><a href="../images/spawnhouses/ui_sketch.jpg" target="_blank"><img src="../images/spawnhouses/ui_sketch.jpg" alt="An early design sketch for the structure info panel." loading="lazy"></a><figcaption>An early design sketch for the structure info panel.</figcaption></figure>
 
   <h2>Procedural generation</h2>
   <p>Structures are not simply fixed buildings placed into the world. The first system builds what I call structure chains, a modular, constraint-based approach to generation. Pieces connect at defined connection points and are selected with weighted randomness, while the generator keeps the total cost within a budget, keeps branch lengths within limits, and checks bounding boxes to prevent overlap. It retries until it finds a layout that satisfies every constraint, then prunes any dead-end hallways. Gaps between pieces are spanned by generated bridges, including parabolic ones.</p>
-  <figure class="fig"><a href="../images/spawnhouses/chain.jpg" target="_blank"><img src="../images/spawnhouses/chain.jpg" alt="A structure chain, with pieces joined at their connection points and bridges spanning the gaps." loading="lazy"></a><figcaption>A structure chain, with pieces joined at their connection points and bridges spanning the gaps.</figcaption></figure>
-  <figure class="fig"><a href="../images/spawnhouses/debug.jpg" target="_blank"><img src="../images/spawnhouses/debug.jpg" alt="An early debug view of the generator, showing the bounding boxes it checks for overlap." loading="lazy"></a><figcaption>An early debug view of the generator, showing the bounding boxes it checks for overlap.</figcaption></figure>
 
   <p>The newer system goes further with fully procedural, parameter-driven buildings. A layout is generated from a set of parameters and divided into rooms, and each component (floors, walls, roofs, stairways, and gaps) is then built by its own generator.</p>
-  <div class="figrow">
-  <figure class="fig"><a href="../images/spawnhouses/mainhouse_v1.jpg" target="_blank"><img src="../images/spawnhouses/mainhouse_v1.jpg" alt="Main house, first version." loading="lazy"></a><figcaption>Main house, first version.</figcaption></figure>
-  <figure class="fig"><a href="../images/spawnhouses/mainhouse_v2.jpg" target="_blank"><img src="../images/spawnhouses/mainhouse_v2.jpg" alt="Second version." loading="lazy"></a><figcaption>Second version.</figcaption></figure>
-  <figure class="fig"><a href="../images/spawnhouses/mainhouse_v3.jpg" target="_blank"><img src="../images/spawnhouses/mainhouse_v3.jpg" alt="Third version." loading="lazy"></a><figcaption>Third version.</figcaption></figure>
-  <figure class="fig"><a href="../images/spawnhouses/beachhouse.jpg" target="_blank"><img src="../images/spawnhouses/beachhouse.jpg" alt="The beach house." loading="lazy"></a><figcaption>The beach house.</figcaption></figure>
-  </div>
+  <figure class="fig"><a href="../images/spawnhouses/generator_debug.jpg" target="_blank"><img src="../images/spawnhouses/generator_debug.jpg" alt="A debug view of the newer generator." loading="lazy"></a><figcaption>A debug view of the newer generator, with each component it built outlined and labeled, including the rooms, floors, walls, roof, and entry points.</figcaption></figure>
 
 
   <h2>Camera system</h2>
@@ -70,7 +62,7 @@
   <p>Development is iterative and driven by testing in game. I build a feature, test it directly, and adjust based on what actually happens rather than what I expected, which is how most of the camera and rendering issues above were found and fixed.</p>
 
   <h2>Analytics</h2>
-  <p>To understand how players use the mod, it reports engagement data to a <a href="analytics-server.html">self-hosted analytics server</a> that I built and run on AWS.</p>
+  <p>To understand how players use the mod, it reported engagement data to a <a href="analytics-server.html">self-hosted analytics server</a> that I built and ran on AWS.</p>
 
   <div class="stack">C# / procedural generation / rendering / UX</div>
   </div>
