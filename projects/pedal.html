@@ -44,6 +44,9 @@
 
   <p>This is a stereo delay and chorus pedal that I am designing and building as much of myself as is practical, from the DSP firmware to the PCB and enclosure. The goal is a pedal that works for quick practice at home on battery power, while still being practical on a full pedalboard in a professional setting.</p>
 
+  <h2>Why I am building it</h2>
+  <p>I play a Fender Stratocaster, and chorus and delay are both part of the soft, indie lead tone I usually go for. Building the pedal myself means I can shape both effects exactly how I want them, and it brings together the embedded and audio work I enjoy most.</p>
+
   <h2>DSP</h2>
   <p>All audio processing runs in firmware on the STM32H743, in real time at 48 kHz and 24-bit. Both effects are built on delay lines stored in internal SRAM, which is why one of the core requirements is half a megabyte of RAM in a single continuous block. The chorus uses a short delay line modulated by an LFO, and the delay uses a much longer line with feedback. The pedal takes a mono input and produces a stereo output.</p>
 
@@ -94,7 +97,7 @@
   </nav>
 
   <footer>
-    <span>Outside of engineering, I play electric and acoustic guitar, viola, and electric violin.</span>
+    <span>Outside of engineering, I play electric and acoustic guitar, viola, and electric violin, and produce music.</span>
     <span class="small">&copy; 2026 Keegan Allen</span>
   </footer>
 

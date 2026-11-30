@@ -53,6 +53,16 @@
   <h2>Fault handling</h2>
   <p>The controller also monitors the shutdown circuit and the diagnostic lines from both the battery and tractive sides. Any fault opens both relays and records the reason, and the error stays latched until the shutdown circuit is opened. It also refuses to start a charge if the tractive bus has not discharged or the battery reading looks invalid.</p>
 
+  <h2>Key parameters</h2>
+  <ul>
+    <li>Precharge must begin only after the shutdown circuit has read above 8 V for 100 ms.</li>
+    <li>The time constant tolerance is &plusmn;15%, with a &plusmn;10 V margin around the expected curve.</li>
+    <li>A charge that has not completed within 4 seconds is aborted.</li>
+    <li>Battery readings under 50 V are treated as a broken sense line, and no charge is started.</li>
+    <li>The main contactor and precharge relay overlap for 100 ms at handover.</li>
+    <li>Every abort records a specific reason (high voltage, low voltage, open shutdown circuit, a diagnostic fault on either side, an undischarged bus, or a failed start) to make debugging easier.</li>
+  </ul>
+
   <h2>Status</h2>
   <p>The firmware and pinout are implemented, and hardware testing is the next step.</p>
 
@@ -86,7 +96,7 @@
   </nav>
 
   <footer>
-    <span>Outside of engineering, I play electric and acoustic guitar, viola, and electric violin.</span>
+    <span>Outside of engineering, I play electric and acoustic guitar, viola, and electric violin, and produce music.</span>
     <span class="small">&copy; 2026 Keegan Allen</span>
   </footer>
 
