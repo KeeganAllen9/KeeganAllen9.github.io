@@ -47,7 +47,7 @@
   <figure class="fig"><a href="../images/fsae-telemetry/diagram.png" target="_blank"><img src="../images/fsae-telemetry/diagram.png" alt="Data path from the boards on the car to the receiving station." loading="lazy"></a><figcaption>Data path from the boards on the car to the receiving station.</figcaption></figure>
 
   <h2>On the car</h2>
-  <p>The STM-based boards on the car publish their data on the CAN bus. A Teensy collects that data and transmits it over an XBee radio.</p>
+  <p>Our STM-based boards and the car's MoTeC ECU publish their data on the CAN bus. A Teensy collects that data and transmits it over an XBee radio.</p>
 
   <h2>Receiving side</h2>
   <p>On the receiving end, a second XBee feeds a Raspberry Pi, which decodes the data using the car's DBC file and processes it.</p>
