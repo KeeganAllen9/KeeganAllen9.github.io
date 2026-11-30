@@ -102,7 +102,7 @@
 
   /* navigation */
   html { scroll-behavior: smooth; }
-  h2[id] { scroll-margin-top: 24px; }
+  h2[id] { scroll-margin-top: 24px; font-size: 22px; font-weight: 600; letter-spacing: 0.1em; margin: 72px 0 22px; }
   .jump { font-family: var(--mono); font-size: 14px; color: var(--dim); margin-top: 8px; }
   .jump a { margin-right: 20px; color: var(--pink); border-bottom-color: rgba(255, 111, 174, 0.35); }
   .jump a:hover { border-bottom-color: var(--pink); }
