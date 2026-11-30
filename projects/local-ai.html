@@ -38,11 +38,13 @@
     <div class="meta">home lab</div>
   </div>
 
-  <img class="cover" src="../images/local-ai/cover.jpg" alt="Local AI setup" onerror="this.remove()">
+
 
   <div class="article">
 
   <p>I run my own local language models on my previous desktop, which has an RTX 2070 Super, and use them from my laptop. It began as a way to have a fast assistant running entirely on my own hardware, and has grown into a small home lab.</p>
+
+  <figure class="fig"><a href="../images/local-ai/diagram.png" target="_blank"><img src="../images/local-ai/diagram.png" alt="How the laptop, desktop, and models connect." loading="lazy"></a><figcaption>How the laptop, desktop, and models connect.</figcaption></figure>
 
   <h2>Models and hardware</h2>
   <p>The desktop runs Ollama with Qwen 3.5 9B, which responds within a few seconds on the 2070 Super. Response speed is a priority for this setup, so I have tested and dropped models that were too heavy. For example, Gemma 4 26B pushed my laptop's memory usage to 98% and slowed down the entire system. The laptop connects to the desktop over Tailscale, so the larger model is available from anywhere, and the laptop keeps a small 2B model and an embedding model locally.</p>
@@ -68,26 +70,7 @@
   <div class="stack">Ollama / Python / MCP / Tailscale</div>
   </div>
 
-  <section class="photos">
-  <h2>Photos</h2>
-  <!-- Drop 01.jpg, 02.jpg ... 12.jpg into images/local-ai/ and they show up here.
-       Write a caption inside the matching figcaption if you want one. -->
-  <div class="gallery">
-    <figure><a href="../images/local-ai/01.jpg" target="_blank"><img src="../images/local-ai/01.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/local-ai/02.jpg" target="_blank"><img src="../images/local-ai/02.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/local-ai/03.jpg" target="_blank"><img src="../images/local-ai/03.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/local-ai/04.jpg" target="_blank"><img src="../images/local-ai/04.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/local-ai/05.jpg" target="_blank"><img src="../images/local-ai/05.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/local-ai/06.jpg" target="_blank"><img src="../images/local-ai/06.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/local-ai/07.jpg" target="_blank"><img src="../images/local-ai/07.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/local-ai/08.jpg" target="_blank"><img src="../images/local-ai/08.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/local-ai/09.jpg" target="_blank"><img src="../images/local-ai/09.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/local-ai/10.jpg" target="_blank"><img src="../images/local-ai/10.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/local-ai/11.jpg" target="_blank"><img src="../images/local-ai/11.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/local-ai/12.jpg" target="_blank"><img src="../images/local-ai/12.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-  </div>
-  </section>
-  <script>window.addEventListener("load",()=>document.querySelectorAll(".photos").forEach(s=>{if(!s.querySelector("figure"))s.remove()}))</script>
+
 
   <nav class="pager">
     <a class="prev" href="spawnhouses.html"><span>&larr; previous</span>SpawnHouses</a>

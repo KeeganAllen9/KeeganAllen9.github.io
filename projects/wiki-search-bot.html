@@ -38,7 +38,7 @@
     <div class="meta">Discord bot &middot; 2023</div>
   </div>
 
-  <img class="cover" src="../images/wiki-search-bot/cover.jpg" alt="AI wiki search bot" onerror="this.remove()">
+
 
   <div class="article">
 
@@ -46,31 +46,13 @@
 
   <h2>How it works</h2>
   <p>Each page on the wiki is split into chunks and converted into embeddings. When a user asks a question in Discord, the bot embeds the question and runs an embedding search to find the most relevant chunks. Those chunks are passed to ChatGPT as context along with the question, and the answer is posted back in Discord.</p>
+  <figure class="fig"><a href="../images/wiki-search-bot/diagram.png" target="_blank"><img src="../images/wiki-search-bot/diagram.png" alt="How a question in Discord becomes an answer grounded in the wiki." loading="lazy"></a><figcaption>How a question in Discord becomes an answer grounded in the wiki.</figcaption></figure>
   <p>This approach is now commonly known as retrieval-augmented generation, and it keeps answers grounded in what the wiki actually says.</p>
 
   <div class="stack">Python / embeddings / OpenAI API / Discord</div>
   </div>
 
-  <section class="photos">
-  <h2>Photos</h2>
-  <!-- Drop 01.jpg, 02.jpg ... 12.jpg into images/wiki-search-bot/ and they show up here.
-       Write a caption inside the matching figcaption if you want one. -->
-  <div class="gallery">
-    <figure><a href="../images/wiki-search-bot/01.jpg" target="_blank"><img src="../images/wiki-search-bot/01.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/wiki-search-bot/02.jpg" target="_blank"><img src="../images/wiki-search-bot/02.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/wiki-search-bot/03.jpg" target="_blank"><img src="../images/wiki-search-bot/03.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/wiki-search-bot/04.jpg" target="_blank"><img src="../images/wiki-search-bot/04.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/wiki-search-bot/05.jpg" target="_blank"><img src="../images/wiki-search-bot/05.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/wiki-search-bot/06.jpg" target="_blank"><img src="../images/wiki-search-bot/06.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/wiki-search-bot/07.jpg" target="_blank"><img src="../images/wiki-search-bot/07.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/wiki-search-bot/08.jpg" target="_blank"><img src="../images/wiki-search-bot/08.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/wiki-search-bot/09.jpg" target="_blank"><img src="../images/wiki-search-bot/09.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/wiki-search-bot/10.jpg" target="_blank"><img src="../images/wiki-search-bot/10.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/wiki-search-bot/11.jpg" target="_blank"><img src="../images/wiki-search-bot/11.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/wiki-search-bot/12.jpg" target="_blank"><img src="../images/wiki-search-bot/12.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-  </div>
-  </section>
-  <script>window.addEventListener("load",()=>document.querySelectorAll(".photos").forEach(s=>{if(!s.querySelector("figure"))s.remove()}))</script>
+
 
   <nav class="pager">
     <a class="prev" href="tmodloader.html"><span>&larr; previous</span>tModLoader contribution</a>

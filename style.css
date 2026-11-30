@@ -119,3 +119,10 @@
   a:focus-visible { outline: 1px solid var(--pink); outline-offset: 3px; border-radius: 2px; box-shadow: 0 0 10px rgba(255, 111, 174, 0.35); }
   .card:has(h3 a:focus-visible) { border-color: var(--pink); box-shadow: 0 0 0 1px var(--pink), 0 0 14px rgba(255, 111, 174, 0.25); }
   .card h3 a:focus-visible { outline: none; box-shadow: none; }
+
+  .fig { margin: 28px 0; }
+  .fig img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; }
+  .fig figcaption { margin-top: 8px; color: var(--dim); font-family: var(--mono); font-size: 12.5px; line-height: 1.5; }
+  .figrow { display: grid; grid-template-columns: 1fr; gap: 0 16px; margin: 28px 0; }
+  .figrow .fig { margin: 0 0 16px; }
+  @media (min-width: 640px) { .figrow { grid-template-columns: 1fr 1fr; } }

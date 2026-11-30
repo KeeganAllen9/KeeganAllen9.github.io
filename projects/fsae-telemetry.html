@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live telemetry | Keegan Allen</title>
-<meta name="description" content="A full-stack live telemetry system for our car. STM-based boards on the car share data over CAN, a Teensy collects it and transmits it over an XBee radio, and a Raspberry Pi on the receiving end takes it in through a second XBee and decodes it using the car&#x27;s DBC file.">
+<meta name="description" content="A full-stack live telemetry system for our car. Boards on the car share data over CAN, a Teensy collects it and sends it over an XBee radio, and a Raspberry Pi on the receiving end takes it in through a second XBee and decodes it using the car&#x27;s DBC file. I also wrote the two-way XBee library both ends use.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Keegan Allen">
 <meta property="og:title" content="Live telemetry | Keegan Allen">
-<meta property="og:description" content="A full-stack live telemetry system for our car. STM-based boards on the car share data over CAN, a Teensy collects it and transmits it over an XBee radio, and a Raspberry Pi on the receiving end takes it in through a second XBee and decodes it using the car&#x27;s DBC file.">
+<meta property="og:description" content="A full-stack live telemetry system for our car. Boards on the car share data over CAN, a Teensy collects it and sends it over an XBee radio, and a Raspberry Pi on the receiving end takes it in through a second XBee and decodes it using the car&#x27;s DBC file. I also wrote the two-way XBee library both ends use.">
 <meta property="og:url" content="https://keeganallen9.github.io/projects/fsae-telemetry.html">
 <meta property="og:image" content="https://keeganallen9.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Live telemetry | Keegan Allen">
-<meta name="twitter:description" content="A full-stack live telemetry system for our car. STM-based boards on the car share data over CAN, a Teensy collects it and transmits it over an XBee radio, and a Raspberry Pi on the receiving end takes it in through a second XBee and decodes it using the car&#x27;s DBC file.">
+<meta name="twitter:description" content="A full-stack live telemetry system for our car. Boards on the car share data over CAN, a Teensy collects it and sends it over an XBee radio, and a Raspberry Pi on the receiving end takes it in through a second XBee and decodes it using the car&#x27;s DBC file. I also wrote the two-way XBee library both ends use.">
 <meta name="twitter:image" content="https://keeganallen9.github.io/og-image.png">
 <meta name="theme-color" content="#14121b">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
@@ -38,11 +38,13 @@
     <div class="meta">Formula SAE</div>
   </div>
 
-  <img class="cover" src="../images/fsae-telemetry/cover.jpg" alt="Live telemetry" onerror="this.remove()">
+
 
   <div class="article">
 
   <p>I built our live telemetry system end to end, covering both the car and the receiving side.</p>
+
+  <figure class="fig"><a href="../images/fsae-telemetry/diagram.png" target="_blank"><img src="../images/fsae-telemetry/diagram.png" alt="Data path from the boards on the car to the receiving station." loading="lazy"></a><figcaption>Data path from the boards on the car to the receiving station.</figcaption></figure>
 
   <h2>On the car</h2>
   <p>The STM-based boards on the car publish their data on the CAN bus. A Teensy collects that data and transmits it over an XBee radio.</p>
@@ -50,29 +52,13 @@
   <h2>Receiving side</h2>
   <p>On the receiving end, a second XBee feeds a Raspberry Pi, which decodes the data using the car's DBC file and processes it.</p>
 
-  <div class="stack">Teensy / XBee / CAN / Raspberry Pi / DBC</div>
+  <h2>XBee library</h2>
+  <p>Both ends use a small library I wrote for our shared codebase. It talks to the XBee in API mode, building and parsing frames directly, and it supports traffic in both directions. Messages are typed as a handshake, a command, or a CAN message, so the receiving station can also send commands back to the car. It avoids the C++ standard library so it fits comfortably on the microcontrollers.</p>
+
+  <div class="stack">Teensy / C++ / XBee API frames / CAN / Raspberry Pi / DBC</div>
   </div>
 
-  <section class="photos">
-  <h2>Photos</h2>
-  <!-- Drop 01.jpg, 02.jpg ... 12.jpg into images/fsae-telemetry/ and they show up here.
-       Write a caption inside the matching figcaption if you want one. -->
-  <div class="gallery">
-    <figure><a href="../images/fsae-telemetry/01.jpg" target="_blank"><img src="../images/fsae-telemetry/01.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/fsae-telemetry/02.jpg" target="_blank"><img src="../images/fsae-telemetry/02.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/fsae-telemetry/03.jpg" target="_blank"><img src="../images/fsae-telemetry/03.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/fsae-telemetry/04.jpg" target="_blank"><img src="../images/fsae-telemetry/04.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/fsae-telemetry/05.jpg" target="_blank"><img src="../images/fsae-telemetry/05.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/fsae-telemetry/06.jpg" target="_blank"><img src="../images/fsae-telemetry/06.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/fsae-telemetry/07.jpg" target="_blank"><img src="../images/fsae-telemetry/07.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/fsae-telemetry/08.jpg" target="_blank"><img src="../images/fsae-telemetry/08.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/fsae-telemetry/09.jpg" target="_blank"><img src="../images/fsae-telemetry/09.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/fsae-telemetry/10.jpg" target="_blank"><img src="../images/fsae-telemetry/10.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/fsae-telemetry/11.jpg" target="_blank"><img src="../images/fsae-telemetry/11.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/fsae-telemetry/12.jpg" target="_blank"><img src="../images/fsae-telemetry/12.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-  </div>
-  </section>
-  <script>window.addEventListener("load",()=>document.querySelectorAll(".photos").forEach(s=>{if(!s.querySelector("figure"))s.remove()}))</script>
+
 
   <nav class="pager">
     <span></span>

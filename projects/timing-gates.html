@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous timing gates | Keegan Allen</title>
+<meta name="description" content="I lead a team of three writing the software for our autonomous timing gates. Wireless gates are placed around a course, synchronize their clocks with a parent unit, and time each run from start to finish, reporting results to a ground station.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keegan Allen">
+<meta property="og:title" content="Autonomous timing gates | Keegan Allen">
+<meta property="og:description" content="I lead a team of three writing the software for our autonomous timing gates. Wireless gates are placed around a course, synchronize their clocks with a parent unit, and time each run from start to finish, reporting results to a ground station.">
+<meta property="og:url" content="https://keeganallen9.github.io/projects/timing-gates.html">
+<meta property="og:image" content="https://keeganallen9.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Autonomous timing gates | Keegan Allen">
+<meta name="twitter:description" content="I lead a team of three writing the software for our autonomous timing gates. Wireless gates are placed around a course, synchronize their clocks with a parent unit, and time each run from start to finish, reporting results to a ground station.">
+<meta name="twitter:image" content="https://keeganallen9.github.io/og-image.png">
+<meta name="theme-color" content="#14121b">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="page">
+
+  <nav class="crumbs"><a href="../index.html">Keegan Allen</a> <span>/</span> <a href="../index.html#formula-sae">Formula SAE</a></nav>
+
+  <div class="proj-head">
+    <h1>Autonomous timing gates</h1>
+    <div class="line"></div>
+    <div class="meta">Formula SAE &middot; team lead</div>
+  </div>
+
+
+
+  <div class="article">
+
+  <p>I lead a team of three writing the software for a set of autonomous timing gates. Gates are placed around the course, and each one detects the car passing through it and reports to a parent unit, which times the run and sends the result to a ground station.</p>
+
+  <figure class="fig"><a href="../images/timing-gates/diagram.png" target="_blank"><img src="../images/timing-gates/diagram.png" alt="Gates report to the parent unit wirelessly, and the parent talks to the ground station over UART." loading="lazy"></a><figcaption>Gates report to the parent unit wirelessly, and the parent talks to the ground station over UART.</figcaption></figure>
+
+  <h2>The system</h2>
+  <p>Each gate and the parent run on an ESP32-S3. Gates announce themselves with a heartbeat, and the parent adopts them as they appear. A teammate wrote the initial wireless link between the parent and the gates, and I built most of the run logic and the ground station side on top of it.</p>
+
+  <h2>Clock synchronization</h2>
+  <p>A gate's timestamp is only useful if its clock agrees with the parent's. The parent pings each gate, and every round trip carries four timestamps, which is enough to work out both the clock offset and the delay of the link. The offset is taken from the fastest of the last eight round trips, since that is the one least affected by delay, and a gate whose sync is more than five seconds old is not trusted.</p>
+
+  <h2>Runs</h2>
+  <p>A run moves from idle to armed to timing, and ends as either complete or aborted. Only the leading edge of each detection is timed. The course is defined as an ordered list of gates that can include the same gate more than once, so a gate can serve as both a split and the finish, and the order can be strict or allow gates to be skipped. After a gate triggers, it is locked out for two seconds so a single pass is not counted twice. If the start or finish gate drops out during a run, the run is aborted rather than reporting a time that cannot be trusted.</p>
+
+  <h2>Ground station protocol</h2>
+  <p>The parent talks to the ground station over UART using a small framed protocol that I wrote. Each frame has a start byte, a message type, a length, the payload, and an XOR checksum. Messages cover acknowledgements, pings, status, starting and stopping a run, reporting a completed or aborted run, setting the course configuration, and querying the gates.</p>
+  <p>I also wrote a Python console for the ground station and simulation code for testing it, so the protocol and run logic can be exercised without a full set of gates on a course.</p>
+
+  <div class="stack">ESP32-S3 / C++ / wireless / UART protocol / Python</div>
+  </div>
+
+
+
+  <nav class="pager">
+    <a class="prev" href="precharge.html"><span>&larr; previous</span>Precharge controller</a>
+    <a class="next" href="can-compression.html"><span>next &rarr;</span>CAN data logging</a>
+  </nav>
+
+  <footer>
+    <span>Outside of engineering, I play electric and acoustic guitar, viola, and electric violin, and produce music.</span>
+    <span class="small">&copy; 2026 Keegan Allen</span>
+  </footer>
+
+</div>
+</body>
+</html>

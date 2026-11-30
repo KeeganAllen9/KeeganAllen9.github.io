@@ -79,8 +79,8 @@
       <div class="body">
         <h3><a href="projects/fsae-telemetry.html">Live telemetry</a></h3>
         <div class="meta">Formula SAE</div>
-        <p>A full-stack live telemetry system for our car. STM-based boards on the car share data over CAN, a Teensy collects it and transmits it over an XBee radio, and a Raspberry Pi on the receiving end takes it in through a second XBee and decodes it using the car's DBC file.</p>
-        <div class="stack">Teensy / XBee / CAN / Raspberry Pi / DBC</div>
+        <p>A full-stack live telemetry system for our car. Boards on the car share data over CAN, a Teensy collects it and sends it over an XBee radio, and a Raspberry Pi on the receiving end takes it in through a second XBee and decodes it using the car's DBC file. I also wrote the two-way XBee library both ends use.</p>
+        <div class="stack">Teensy / C++ / XBee API frames / CAN / Raspberry Pi / DBC</div>
         <div class="more">read more &rarr;</div>
       </div>
     </article>
@@ -89,27 +89,29 @@
       <div class="body">
         <h3><a href="projects/precharge.html">Precharge controller</a></h3>
         <div class="meta">Formula SAE &middot; in progress</div>
-        <p>Firmware for the precharge controller on our electric car, running on an STM32F042. It charges the tractive system up to battery voltage before the main contactor closes, checking the voltage against the expected RC charging curve the whole way and opening both relays if anything falls outside it.</p>
-        <div class="stack">STM32F042 / C / HAL / ADC with DMA</div>
+        <p>Firmware for the precharge controller on our electric car, running on an STM32F042. It charges the tractive system up to battery voltage before the main contactor closes, checking the voltage against the expected RC charging curve the whole way and opening both relays if anything falls outside it. A closed-loop simulation tests the firmware against 18 scenarios.</p>
+        <div class="stack">STM32F042 / C / HAL / ADC with DMA / closed-loop simulation</div>
         <div class="more">read more &rarr;</div>
       </div>
     </article>
     <article class="card">
       <img src="images/timing-gates/cover.jpg" alt="Autonomous timing gates" onerror="this.remove()">
       <div class="body">
-        <h3>Autonomous timing gates</h3>
+        <h3><a href="projects/timing-gates.html">Autonomous timing gates</a></h3>
         <div class="meta">Formula SAE &middot; team lead</div>
-        <p>I lead a team of three developing the software for our autonomous timing gates.</p>
-        <div class="stack">software</div>
+        <p>I lead a team of three writing the software for our autonomous timing gates. Wireless gates are placed around a course, synchronize their clocks with a parent unit, and time each run from start to finish, reporting results to a ground station.</p>
+        <div class="stack">ESP32-S3 / C++ / wireless / UART protocol / Python</div>
+        <div class="more">read more &rarr;</div>
       </div>
     </article>
     <article class="card">
-      <img src="images/can-compression/cover.jpg" alt="CAN data compression" onerror="this.remove()">
+      <img src="images/can-compression/cover.jpg" alt="CAN data logging" onerror="this.remove()">
       <div class="body">
-        <h3>CAN data compression</h3>
+        <h3><a href="projects/can-compression.html">CAN data logging</a></h3>
         <div class="meta">Formula SAE</div>
-        <p>A separate project focused on compressing data from the car's CAN bus.</p>
-        <div class="stack">CAN</div>
+        <p>A separate project to compress the data the car logs from its CAN bus. I replaced our text-based SD card logging with a compact binary format and wrote the Python decoder that turns the logs back into readable data.</p>
+        <div class="stack">C++ / CAN / SD card / binary formats / Python</div>
+        <div class="more">read more &rarr;</div>
       </div>
     </article>
     <article class="card wide">
@@ -132,8 +134,8 @@
       <div class="body">
         <h3><a href="projects/pedal.html">Digital guitar pedal</a></h3>
         <div class="meta">in progress</div>
-        <p>A stereo delay and chorus pedal built around real-time DSP firmware that I am writing for an STM32H743. Audio runs through a WM8904 codec at 48 kHz and 24-bit, with about half a megabyte of internal SRAM dedicated to the delay lines for both effects. I am also designing the PCB, the power system, and a 3D-printed enclosure.</p>
-        <div class="stack">STM32H7 / C / DSP / Altium / 3D printing</div>
+        <p>A stereo multi-effect pedal built around real-time DSP firmware that I am writing for an STM32H743. The signal chain runs a compressor, overdrive, chorus and flanger, a pitch doubler, a tap-tempo delay, and a plate-to-hall reverb, all through a WM8904 codec at 48 kHz and 24-bit. I am also designing the PCB, the power system, and the enclosure.</p>
+        <div class="stack">STM32H7 / C / real-time DSP / Altium / Blender / 3D printing</div>
         <div class="more">read more &rarr;</div>
       </div>
     </article>

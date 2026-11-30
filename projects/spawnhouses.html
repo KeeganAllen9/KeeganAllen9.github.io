@@ -44,9 +44,21 @@
 
   <p>SpawnHouses is a mod for Terraria built on tModLoader, with over 325,000 downloads. A major focus for me was the user experience. I wanted every part of the mod to feel seamless and polished, so that it fits in as if it were part of the original game.</p>
 
+  <figure class="fig"><a href="../images/spawnhouses/ui_sketch.jpg" target="_blank"><img src="../images/spawnhouses/ui_sketch.jpg" alt="An early design sketch for the structure info panel." loading="lazy"></a><figcaption>An early design sketch for the structure info panel.</figcaption></figure>
+
   <h2>Procedural generation</h2>
   <p>Structures are not simply fixed buildings placed into the world. The first system builds what I call structure chains, a modular, constraint-based approach to generation. Pieces connect at defined connection points and are selected with weighted randomness, while the generator keeps the total cost within a budget, keeps branch lengths within limits, and checks bounding boxes to prevent overlap. It retries until it finds a layout that satisfies every constraint, then prunes any dead-end hallways. Gaps between pieces are spanned by generated bridges, including parabolic ones.</p>
+  <figure class="fig"><a href="../images/spawnhouses/chain.jpg" target="_blank"><img src="../images/spawnhouses/chain.jpg" alt="A structure chain, with pieces joined at their connection points and bridges spanning the gaps." loading="lazy"></a><figcaption>A structure chain, with pieces joined at their connection points and bridges spanning the gaps.</figcaption></figure>
+  <figure class="fig"><a href="../images/spawnhouses/debug.jpg" target="_blank"><img src="../images/spawnhouses/debug.jpg" alt="An early debug view of the generator, showing the bounding boxes it checks for overlap." loading="lazy"></a><figcaption>An early debug view of the generator, showing the bounding boxes it checks for overlap.</figcaption></figure>
+
   <p>The newer system goes further with fully procedural, parameter-driven buildings. A layout is generated from a set of parameters and divided into rooms, and each component (floors, walls, roofs, stairways, and gaps) is then built by its own generator.</p>
+  <div class="figrow">
+  <figure class="fig"><a href="../images/spawnhouses/mainhouse_v1.jpg" target="_blank"><img src="../images/spawnhouses/mainhouse_v1.jpg" alt="Main house, first version." loading="lazy"></a><figcaption>Main house, first version.</figcaption></figure>
+  <figure class="fig"><a href="../images/spawnhouses/mainhouse_v2.jpg" target="_blank"><img src="../images/spawnhouses/mainhouse_v2.jpg" alt="Second version." loading="lazy"></a><figcaption>Second version.</figcaption></figure>
+  <figure class="fig"><a href="../images/spawnhouses/mainhouse_v3.jpg" target="_blank"><img src="../images/spawnhouses/mainhouse_v3.jpg" alt="Third version." loading="lazy"></a><figcaption>Third version.</figcaption></figure>
+  <figure class="fig"><a href="../images/spawnhouses/beachhouse.jpg" target="_blank"><img src="../images/spawnhouses/beachhouse.jpg" alt="The beach house." loading="lazy"></a><figcaption>The beach house.</figcaption></figure>
+  </div>
+
 
   <h2>Camera system</h2>
   <p>The mod includes a custom camera system with smooth transitions and zoom control. Movements are blended using Hermite spline interpolation, so when one camera movement interrupts another, the velocity remains continuous and there is no visible jerk. Long distances use a teleport cut instead of an extended pan. Making the system robust required working through issues such as NaN crashes, delta time clamping, and zoom velocity spikes.</p>
@@ -63,26 +75,7 @@
   <div class="stack">C# / procedural generation / rendering / UX</div>
   </div>
 
-  <section class="photos">
-  <h2>Photos</h2>
-  <!-- Drop 01.jpg, 02.jpg ... 12.jpg into images/spawnhouses/ and they show up here.
-       Write a caption inside the matching figcaption if you want one. -->
-  <div class="gallery">
-    <figure><a href="../images/spawnhouses/01.jpg" target="_blank"><img src="../images/spawnhouses/01.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/spawnhouses/02.jpg" target="_blank"><img src="../images/spawnhouses/02.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/spawnhouses/03.jpg" target="_blank"><img src="../images/spawnhouses/03.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/spawnhouses/04.jpg" target="_blank"><img src="../images/spawnhouses/04.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/spawnhouses/05.jpg" target="_blank"><img src="../images/spawnhouses/05.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/spawnhouses/06.jpg" target="_blank"><img src="../images/spawnhouses/06.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/spawnhouses/07.jpg" target="_blank"><img src="../images/spawnhouses/07.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/spawnhouses/08.jpg" target="_blank"><img src="../images/spawnhouses/08.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/spawnhouses/09.jpg" target="_blank"><img src="../images/spawnhouses/09.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/spawnhouses/10.jpg" target="_blank"><img src="../images/spawnhouses/10.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/spawnhouses/11.jpg" target="_blank"><img src="../images/spawnhouses/11.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/spawnhouses/12.jpg" target="_blank"><img src="../images/spawnhouses/12.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-  </div>
-  </section>
-  <script>window.addEventListener("load",()=>document.querySelectorAll(".photos").forEach(s=>{if(!s.querySelector("figure"))s.remove()}))</script>
+
 
   <nav class="pager">
     <a class="prev" href="pedal.html"><span>&larr; previous</span>Digital guitar pedal</a>

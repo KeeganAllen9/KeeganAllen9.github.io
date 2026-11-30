@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digital guitar pedal | Keegan Allen</title>
-<meta name="description" content="A stereo delay and chorus pedal built around real-time DSP firmware that I am writing for an STM32H743. Audio runs through a WM8904 codec at 48 kHz and 24-bit, with about half a megabyte of internal SRAM dedicated to the delay lines for both effects. I am also designing the PCB, the power system, and a 3D-printed enclosure.">
+<meta name="description" content="A stereo multi-effect pedal built around real-time DSP firmware that I am writing for an STM32H743. The signal chain runs a compressor, overdrive, chorus and flanger, a pitch doubler, a tap-tempo delay, and a plate-to-hall reverb, all through a WM8904 codec at 48 kHz and 24-bit. I am also designing the PCB, the power system, and the enclosure.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Keegan Allen">
 <meta property="og:title" content="Digital guitar pedal | Keegan Allen">
-<meta property="og:description" content="A stereo delay and chorus pedal built around real-time DSP firmware that I am writing for an STM32H743. Audio runs through a WM8904 codec at 48 kHz and 24-bit, with about half a megabyte of internal SRAM dedicated to the delay lines for both effects. I am also designing the PCB, the power system, and a 3D-printed enclosure.">
+<meta property="og:description" content="A stereo multi-effect pedal built around real-time DSP firmware that I am writing for an STM32H743. The signal chain runs a compressor, overdrive, chorus and flanger, a pitch doubler, a tap-tempo delay, and a plate-to-hall reverb, all through a WM8904 codec at 48 kHz and 24-bit. I am also designing the PCB, the power system, and the enclosure.">
 <meta property="og:url" content="https://keeganallen9.github.io/projects/pedal.html">
 <meta property="og:image" content="https://keeganallen9.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Digital guitar pedal | Keegan Allen">
-<meta name="twitter:description" content="A stereo delay and chorus pedal built around real-time DSP firmware that I am writing for an STM32H743. Audio runs through a WM8904 codec at 48 kHz and 24-bit, with about half a megabyte of internal SRAM dedicated to the delay lines for both effects. I am also designing the PCB, the power system, and a 3D-printed enclosure.">
+<meta name="twitter:description" content="A stereo multi-effect pedal built around real-time DSP firmware that I am writing for an STM32H743. The signal chain runs a compressor, overdrive, chorus and flanger, a pitch doubler, a tap-tempo delay, and a plate-to-hall reverb, all through a WM8904 codec at 48 kHz and 24-bit. I am also designing the PCB, the power system, and the enclosure.">
 <meta name="twitter:image" content="https://keeganallen9.github.io/og-image.png">
 <meta name="theme-color" content="#14121b">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
@@ -42,18 +42,32 @@
 
   <div class="article">
 
-  <p>This is a stereo delay and chorus pedal that I am designing and building as much of myself as is practical, from the DSP firmware to the PCB and enclosure. The goal is a pedal that works for quick practice at home on battery power, while still being practical on a full pedalboard in a professional setting.</p>
+  <p>This is a stereo multi-effect pedal that I am designing and building as much of myself as is practical, from the DSP firmware to the PCB and enclosure. The goal is a pedal that works for quick practice at home on battery power, while still being practical on a full pedalboard in a professional setting.</p>
 
   <h2>Why I am building it</h2>
-  <p>I play a Fender Stratocaster, and chorus and delay are both part of the soft, indie lead tone I usually go for. Building the pedal myself means I can shape both effects exactly how I want them, and it brings together the embedded and audio work I enjoy most.</p>
+  <p>I play a Fender Stratocaster, and compression, chorus, delay, and reverb are all part of the soft, indie lead tone I usually go for. Building the pedal myself means I can shape each effect exactly how I want it, and it brings together the embedded and audio work I enjoy most.</p>
+
+  <figure class="fig"><a href="../images/pedal/signal_chain.png" target="_blank"><img src="../images/pedal/signal_chain.png" alt="Signal chain. Every effect after the ADC runs in firmware on the STM32H743." loading="lazy"></a><figcaption>Signal chain. Every effect after the ADC runs in firmware on the STM32H743.</figcaption></figure>
 
   <h2>DSP</h2>
-  <p>All audio processing runs in firmware on the STM32H743, in real time at 48 kHz and 24-bit. Both effects are built on delay lines stored in internal SRAM, which is why one of the core requirements is half a megabyte of RAM in a single continuous block. The chorus uses a short delay line modulated by an LFO, and the delay uses a much longer line with feedback. The pedal takes a mono input and produces a stereo output.</p>
+  <p>All audio processing runs in firmware on the STM32H743, in real time at 48 kHz and 24-bit. Audio moves over SAI1 in blocks of 32 frames, which works out to about two thirds of a millisecond per block. The processing code runs from ITCM and its lookup tables live in DTCM, the two tightly coupled memories on the chip, so the hot path never waits on the cache.</p>
+  <ul>
+    <li><b>Compressor</b>, which tracks the input level to even out the dynamics of a clean guitar.</li>
+    <li><b>Overdrive</b>, with oversampling through halfband filters so the clipping does not alias back into the audible range.</li>
+    <li><b>Tone</b> control after the drive.</li>
+    <li><b>Modulation and delay</b> share one split control. One half sweeps from chorus into flanger, and the other half brings in a delay with tap tempo, with a separate rate control.</li>
+    <li><b>Doubler</b>, a small pitch shift that makes a single part sound like two takes.</li>
+    <li><b>Reverb</b>, with a single control that moves from an 80s plate to a larger hall.</li>
+    <li>An envelope filter and swell, a stereo output stage, and a guard that catches runaway feedback before it howls.</li>
+  </ul>
+
+  <h2>Status</h2>
+  <p>Bring-up on the Nucleo board is complete. The STM32H743 and WM8904 are running together with audio in and out, and the effects above are implemented in firmware. I kept a detailed bring-up log as I went, covering the clock, codec, and DMA configuration.</p>
 
   <h2>Requirements</h2>
   <p>I defined the requirements in terms of what the pedal shall, should, and may do.</p>
   <ul>
-    <li><b>Shall</b> have half a megabyte of SRAM in one continuous block for delay buffers, 48 kHz 24-bit audio in and out, mono input and stereo output, negligible ground noise, a battery that charges from any USB-C charger, the ability to charge and play at the same time, and a low battery indicator.</li>
+    <li><b>Shall</b> have half a megabyte of SRAM in one continuous block for delay and reverb buffers, 48 kHz 24-bit audio in and out, mono input and stereo output, negligible ground noise, a battery that charges from any USB-C charger, the ability to charge and play at the same time, and a low battery indicator.</li>
     <li><b>Should</b> last 10+ hours on a single charge.</li>
     <li><b>May</b> support a USB-C data connection to a compute module in the future.</li>
   </ul>
@@ -65,34 +79,17 @@
   <p>Power comes from two sources that both feed the same charger IC, USB-C for charging at home and a standard 9V barrel jack for pedalboard power.</p>
 
   <h2>Enclosure</h2>
-  <p>Rather than a standard metal hobby box, the enclosure will be 3D printed in the shape of a typical commercial pedal, then sanded and painted. I also dropped the digital display I had originally planned, since I prefer the simple look of vintage pedals and want this to be a straightforward standalone pedal.</p>
+  <p>Rather than a standard metal hobby box, the enclosure will be 3D printed in the shape of a typical commercial pedal, then sanded and painted. I dropped the digital display I had originally planned, since I prefer the simple look of vintage pedals and want this to be a straightforward standalone pedal.</p>
+  <figure class="fig"><a href="../images/pedal/concept.jpg" target="_blank"><img src="../images/pedal/concept.jpg" alt="Enclosure concept in Blender, with the control layout, stereo and mono switch, and the barrel jack, USB-C, and debug connectors." loading="lazy"></a><figcaption>Enclosure concept in Blender, with the control layout, stereo and mono switch, and the barrel jack, USB-C, and debug connectors.</figcaption></figure>
+  <p>The image at the top of this page is a render of the same concept model.</p>
 
-  <div class="stack">STM32H7 / C / DSP / Altium / 3D printing</div>
+  <div class="stack">STM32H7 / C / real-time DSP / Altium / Blender / 3D printing</div>
   </div>
 
-  <section class="photos">
-  <h2>Photos</h2>
-  <!-- Drop 01.jpg, 02.jpg ... 12.jpg into images/pedal/ and they show up here.
-       Write a caption inside the matching figcaption if you want one. -->
-  <div class="gallery">
-    <figure><a href="../images/pedal/01.jpg" target="_blank"><img src="../images/pedal/01.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/pedal/02.jpg" target="_blank"><img src="../images/pedal/02.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/pedal/03.jpg" target="_blank"><img src="../images/pedal/03.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/pedal/04.jpg" target="_blank"><img src="../images/pedal/04.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/pedal/05.jpg" target="_blank"><img src="../images/pedal/05.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/pedal/06.jpg" target="_blank"><img src="../images/pedal/06.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/pedal/07.jpg" target="_blank"><img src="../images/pedal/07.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/pedal/08.jpg" target="_blank"><img src="../images/pedal/08.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/pedal/09.jpg" target="_blank"><img src="../images/pedal/09.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/pedal/10.jpg" target="_blank"><img src="../images/pedal/10.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/pedal/11.jpg" target="_blank"><img src="../images/pedal/11.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/pedal/12.jpg" target="_blank"><img src="../images/pedal/12.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-  </div>
-  </section>
-  <script>window.addEventListener("load",()=>document.querySelectorAll(".photos").forEach(s=>{if(!s.querySelector("figure"))s.remove()}))</script>
+
 
   <nav class="pager">
-    <a class="prev" href="precharge.html"><span>&larr; previous</span>Precharge controller</a>
+    <a class="prev" href="can-compression.html"><span>&larr; previous</span>CAN data logging</a>
     <a class="next" href="spawnhouses.html"><span>next &rarr;</span>SpawnHouses</a>
   </nav>
 

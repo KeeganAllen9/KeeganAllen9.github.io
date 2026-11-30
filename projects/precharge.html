@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Precharge controller | Keegan Allen</title>
-<meta name="description" content="Firmware for the precharge controller on our electric car, running on an STM32F042. It charges the tractive system up to battery voltage before the main contactor closes, checking the voltage against the expected RC charging curve the whole way and opening both relays if anything falls outside it.">
+<meta name="description" content="Firmware for the precharge controller on our electric car, running on an STM32F042. It charges the tractive system up to battery voltage before the main contactor closes, checking the voltage against the expected RC charging curve the whole way and opening both relays if anything falls outside it. A closed-loop simulation tests the firmware against 18 scenarios.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Keegan Allen">
 <meta property="og:title" content="Precharge controller | Keegan Allen">
-<meta property="og:description" content="Firmware for the precharge controller on our electric car, running on an STM32F042. It charges the tractive system up to battery voltage before the main contactor closes, checking the voltage against the expected RC charging curve the whole way and opening both relays if anything falls outside it.">
+<meta property="og:description" content="Firmware for the precharge controller on our electric car, running on an STM32F042. It charges the tractive system up to battery voltage before the main contactor closes, checking the voltage against the expected RC charging curve the whole way and opening both relays if anything falls outside it. A closed-loop simulation tests the firmware against 18 scenarios.">
 <meta property="og:url" content="https://keeganallen9.github.io/projects/precharge.html">
 <meta property="og:image" content="https://keeganallen9.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Precharge controller | Keegan Allen">
-<meta name="twitter:description" content="Firmware for the precharge controller on our electric car, running on an STM32F042. It charges the tractive system up to battery voltage before the main contactor closes, checking the voltage against the expected RC charging curve the whole way and opening both relays if anything falls outside it.">
+<meta name="twitter:description" content="Firmware for the precharge controller on our electric car, running on an STM32F042. It charges the tractive system up to battery voltage before the main contactor closes, checking the voltage against the expected RC charging curve the whole way and opening both relays if anything falls outside it. A closed-loop simulation tests the firmware against 18 scenarios.">
 <meta name="twitter:image" content="https://keeganallen9.github.io/og-image.png">
 <meta name="theme-color" content="#14121b">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
@@ -38,7 +38,7 @@
     <div class="meta">Formula SAE &middot; in progress</div>
   </div>
 
-  <img class="cover" src="../images/precharge/cover.jpg" alt="Precharge controller" onerror="this.remove()">
+
 
   <div class="article">
 
@@ -63,36 +63,21 @@
     <li>Every abort records a specific reason (high voltage, low voltage, open shutdown circuit, a diagnostic fault on either side, an undischarged bus, or a failed start) to make debugging easier.</li>
   </ul>
 
+  <h2>Simulation</h2>
+  <p>Before testing on hardware, I wrote a closed-loop simulation that runs on my computer. It compiles the unmodified firmware against a mocked HAL, and an RC model of the tractive system stands in for the real circuit, so the ADC readings respond to the relays the firmware actually commands. I run it through 18 scenarios, covering a normal charge as well as each way a charge can go wrong, and the firmware currently passes all of them.</p>
+  <figure class="fig"><a href="../images/precharge/sim.png" target="_blank"><img src="../images/precharge/sim.png" alt="A nominal run from the simulation. The tractive voltage stays inside the allowed band around the expected curve, and the main contactor closes once it reaches 95% of the battery voltage." loading="lazy"></a><figcaption>A nominal run from the simulation. The tractive voltage stays inside the allowed band around the expected curve, and the main contactor closes once it reaches 95% of the battery voltage.</figcaption></figure>
+
   <h2>Status</h2>
-  <p>The firmware and pinout are implemented, and hardware testing is the next step.</p>
+  <p>The firmware and pinout are implemented and pass the simulation, and hardware testing is the next step.</p>
 
-  <div class="stack">STM32F042 / C / HAL / ADC with DMA</div>
+  <div class="stack">STM32F042 / C / HAL / ADC with DMA / closed-loop simulation</div>
   </div>
 
-  <section class="photos">
-  <h2>Photos</h2>
-  <!-- Drop 01.jpg, 02.jpg ... 12.jpg into images/precharge/ and they show up here.
-       Write a caption inside the matching figcaption if you want one. -->
-  <div class="gallery">
-    <figure><a href="../images/precharge/01.jpg" target="_blank"><img src="../images/precharge/01.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/precharge/02.jpg" target="_blank"><img src="../images/precharge/02.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/precharge/03.jpg" target="_blank"><img src="../images/precharge/03.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/precharge/04.jpg" target="_blank"><img src="../images/precharge/04.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/precharge/05.jpg" target="_blank"><img src="../images/precharge/05.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/precharge/06.jpg" target="_blank"><img src="../images/precharge/06.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/precharge/07.jpg" target="_blank"><img src="../images/precharge/07.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/precharge/08.jpg" target="_blank"><img src="../images/precharge/08.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/precharge/09.jpg" target="_blank"><img src="../images/precharge/09.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/precharge/10.jpg" target="_blank"><img src="../images/precharge/10.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/precharge/11.jpg" target="_blank"><img src="../images/precharge/11.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-    <figure><a href="../images/precharge/12.jpg" target="_blank"><img src="../images/precharge/12.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption></figcaption></figure>
-  </div>
-  </section>
-  <script>window.addEventListener("load",()=>document.querySelectorAll(".photos").forEach(s=>{if(!s.querySelector("figure"))s.remove()}))</script>
+
 
   <nav class="pager">
     <a class="prev" href="fsae-telemetry.html"><span>&larr; previous</span>Live telemetry</a>
-    <a class="next" href="pedal.html"><span>next &rarr;</span>Digital guitar pedal</a>
+    <a class="next" href="timing-gates.html"><span>next &rarr;</span>Autonomous timing gates</a>
   </nav>
 
   <footer>
