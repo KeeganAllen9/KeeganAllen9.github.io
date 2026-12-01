@@ -54,7 +54,7 @@
   </ul>
 
   <h2>Receiving side</h2>
-  <p>On the receiving end, a second XBee feeds a Raspberry Pi. The Pi reads the incoming frames and decodes each CAN message using the car's DBC file, which turns raw bytes into named signals with the correct scaling and units. It then hands the decoded data off to our data processing pipeline, where it ends up in Grafana.</p>
+  <p>On the receiving end, a second XBee sits on a ground station board that mounts onto a Raspberry Pi. The Pi reads the incoming frames and decodes each CAN message using the car's DBC file, which turns raw bytes into named signals with the correct scaling and units. It then hands the decoded data off to our data processing pipeline, where it ends up in Grafana.</p>
 
   <h2>XBee library</h2>
   <p>Both ends use a library I wrote for our shared codebase. It talks to the XBee in API mode, building and parsing frames directly. Each frame starts with a 0x7E delimiter and ends with an XOR checksum, so a frame corrupted over the air can be detected instead of being decoded as bad data.</p>

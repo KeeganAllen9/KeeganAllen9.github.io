@@ -64,6 +64,9 @@
   <h2>Status</h2>
   <p>Bring-up on the Nucleo board is complete. The STM32H743 and WM8904 are running together with audio in and out, and the effects above are implemented in firmware. I kept a detailed bring-up log as I went, covering the clock, codec, and DMA configuration.</p>
 
+  <div class="figrow"><figure class="fig"><a href="../images/pedal/breadboard.jpg" target="_blank"><img src="../images/pedal/breadboard.jpg" alt="The most recent breadboard build, in a 3D printed tray. The Nucleo board is on the left, with the codec breakout and analog stage on the breadboard and the pots and jack mounted along the bottom." loading="lazy"></a><figcaption>The most recent breadboard build, in a 3D printed tray. The Nucleo board is on the left, with the codec breakout and analog stage on the breadboard and the pots and jack mounted along the bottom.</figcaption></figure><figure class="fig"><a href="../images/pedal/debug_setup.jpg" target="_blank"><img src="../images/pedal/debug_setup.jpg" alt="A debug setup, with the Nucleo board wired to the codec breakout and analog stage on the breadboard." loading="lazy"></a><figcaption>A debug setup, with the Nucleo board wired to the codec breakout and analog stage on the breadboard.</figcaption></figure></div>
+  <figure class="fig"><a href="../images/pedal/bench.jpg" target="_blank"><img src="../images/pedal/bench.jpg" alt="The same debug setup at the bench, with a function generator, power supply, scope, and multimeter." loading="lazy"></a><figcaption>The same debug setup at the bench, with a function generator, power supply, scope, and multimeter.</figcaption></figure>
+
   <h2>Requirements</h2>
   <p>I defined the requirements in terms of what the pedal shall, should, and may do.</p>
   <ul>
@@ -76,6 +79,7 @@
   <h2>Hardware</h2>
   <p>The production board uses the 100-pin STM32H743VIT6, and I am prototyping on a 144-pin Nucleo board with the ZI variant of the same chip. I considered adding about 4 MB of external RAM, but decided to stay with the internal RAM.</p>
   <p>For the codec, I chose the WM8904 (QFN-32). I ruled out the WM8731 because it is deprecated and no longer sold by DigiKey, and the PCM3060 because it requires a 5 V analog rail. I am hand-soldering the QFN package myself. Audio runs over SAI1 with a 24.576 MHz clock.</p>
+  <figure class="fig"><a href="../images/pedal/codec_pad.jpg" target="_blank"><img src="../images/pedal/codec_pad.jpg" alt="The codec's QFN pad on its breakout board." loading="lazy"></a><figcaption>The codec's QFN pad on its breakout board.</figcaption></figure>
   <p>Power comes from two sources that both feed the same charger IC, USB-C for charging at home and a standard 9V barrel jack for pedalboard power.</p>
 
   <h2>Enclosure</h2>

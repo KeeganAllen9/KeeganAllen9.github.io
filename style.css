@@ -49,11 +49,9 @@
   .card:hover { border-color: rgba(255, 111, 174, 0.6); }
   .card.wide { grid-column: 1 / -1; }
   @media (min-width: 1100px) {
-    .card.wide { flex-direction: row; }
-    .card.wide img { width: 50%; aspect-ratio: auto; min-height: 320px; border-bottom: 0; border-right: 1px solid var(--rule); }
-    .card.wide .body p { max-width: 900px; }
-    .card.wide.flip { flex-direction: row-reverse; }
-    .card.wide.flip img { border-right: 0; border-left: 1px solid var(--rule); }
+    .grid { grid-template-columns: repeat(3, 1fr); }
+    .grid.two { grid-template-columns: repeat(2, 1fr); }
+    .card.wide { grid-column: span 2; }
   }
   .card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--rule); }
   .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
@@ -122,7 +120,7 @@
 
   .fig { margin: 28px 0; }
   .fig img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; }
-  .fig figcaption { margin-top: 8px; color: var(--dim); font-family: var(--mono); font-size: 12.5px; line-height: 1.5; }
+  .fig figcaption { margin-top: 8px; color: #b9b4c8; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; }
   .figrow { display: grid; grid-template-columns: 1fr; gap: 0 16px; margin: 28px 0; }
   .figrow .fig { margin: 0 0 16px; }
   @media (min-width: 640px) { .figrow { grid-template-columns: 1fr 1fr; } }

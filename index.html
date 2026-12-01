@@ -38,6 +38,8 @@
     <div>
       <p class="intro">Electrical engineering student at Colorado School of Mines, graduating in May 2028. My work focuses on embedded firmware and audio, and I also work as a sound engineer for live shows.</p>
       <nav class="contact">
+        <a href="mailto:keegan.allen@me.com">keegan.allen@me.com</a>
+        <a href="tel:+14254950630">(425) 495-0630</a>
         <a href="https://github.com/KeeganAllen9">github</a>
         <a href="https://github.com/CornHusker89">github (cornhusker89)</a>
         <a href="https://www.linkedin.com/in/keegan-allen-80b2bb385/">linkedin</a>
@@ -51,7 +53,7 @@
   </header>
 
   <h2 id="experience">Experience</h2>
-  <div class="grid">
+  <div class="grid two">
     <article class="card">
       <div class="body">
         <h3>Firmware Engineering Intern</h3>
@@ -75,7 +77,7 @@
   <div class="grid">
 
     <article class="card">
-      <img src="images/fsae-telemetry/cover.jpg" alt="Live telemetry" onerror="this.remove()">
+      <img src="images/fsae-telemetry/cardcover.jpg" alt="Live telemetry" onerror="this.remove()">
       <div class="body">
         <h3><a href="projects/fsae-telemetry.html">Live telemetry</a></h3>
         <div class="meta">Formula SAE</div>
@@ -85,7 +87,7 @@
       </div>
     </article>
     <article class="card">
-      <img src="images/precharge/cover.jpg" alt="Precharge controller" onerror="this.remove()">
+      <img src="images/precharge/cardcover.jpg" alt="Precharge controller" onerror="this.remove()">
       <div class="body">
         <h3><a href="projects/precharge.html">Precharge controller</a></h3>
         <div class="meta">Formula SAE &middot; in progress</div>
@@ -94,8 +96,18 @@
         <div class="more">read more &rarr;</div>
       </div>
     </article>
+    <article class="card">
+      <img src="images/can-compression/cardcover.jpg" alt="CAN data logging" onerror="this.remove()">
+      <div class="body">
+        <h3><a href="projects/can-compression.html">CAN data logging</a></h3>
+        <div class="meta">Formula SAE</div>
+        <p>A separate project to compress the data the car logs from its CAN bus. I replaced our text-based SD card logging with a compact binary format and wrote the Python decoder that turns the logs back into readable data.</p>
+        <div class="stack">C++ / CAN / SD card / binary formats / Python</div>
+        <div class="more">read more &rarr;</div>
+      </div>
+    </article>
     <article class="card wide">
-      <img src="images/timing-gates/cover.jpg" alt="Autonomous timing gates" onerror="this.remove()">
+      <img src="images/timing-gates/cardcover.jpg" alt="Autonomous timing gates" onerror="this.remove()">
       <div class="body">
         <h3><a href="projects/timing-gates.html">Autonomous timing gates</a></h3>
         <div class="meta">Formula SAE &middot; team lead</div>
@@ -105,17 +117,7 @@
       </div>
     </article>
     <article class="card">
-      <img src="images/can-compression/cover.jpg" alt="CAN data logging" onerror="this.remove()">
-      <div class="body">
-        <h3><a href="projects/can-compression.html">CAN data logging</a></h3>
-        <div class="meta">Formula SAE</div>
-        <p>A separate project to compress the data the car logs from its CAN bus. I replaced our text-based SD card logging with a compact binary format and wrote the Python decoder that turns the logs back into readable data.</p>
-        <div class="stack">C++ / CAN / SD card / binary formats / Python</div>
-        <div class="more">read more &rarr;</div>
-      </div>
-    </article>
-    <article class="card">
-      <img src="images/harnesses-pcbs/cover.jpg" alt="Harnesses and PCBs" onerror="this.remove()">
+      <img src="images/harnesses-pcbs/cardcover.jpg" alt="Harnesses and PCBs" onerror="this.remove()">
       <div class="body">
         <h3><a href="projects/harnesses-pcbs.html">Harnesses and PCBs</a></h3>
         <div class="meta">Formula SAE</div>
@@ -131,7 +133,7 @@
   <div class="grid">
 
     <article class="card wide">
-      <img src="images/pedal/cover.jpg" alt="Digital guitar pedal" onerror="this.remove()">
+      <img src="images/pedal/cardcover.jpg" alt="Digital guitar pedal" onerror="this.remove()">
       <div class="body">
         <h3><a href="projects/pedal.html">Digital guitar pedal</a></h3>
         <div class="meta">in progress</div>
@@ -140,7 +142,7 @@
         <div class="more">read more &rarr;</div>
       </div>
     </article>
-    <article class="card wide flip">
+    <article class="card">
       <img src="images/spawnhouses/cover.jpg" alt="SpawnHouses" onerror="this.remove()">
       <div class="body">
         <h3><a href="projects/spawnhouses.html">SpawnHouses</a></h3>
@@ -150,8 +152,8 @@
         <div class="more">read more &rarr;</div>
       </div>
     </article>
-    <article class="card wide">
-      <img src="images/local-ai/cover.jpg" alt="Local AI setup" onerror="this.remove()">
+    <article class="card wide flip">
+      <img src="images/local-ai/cardcover.jpg" alt="Local AI setup" onerror="this.remove()">
       <div class="body">
         <h3><a href="projects/local-ai.html">Local AI setup</a></h3>
         <div class="meta">home lab</div>
@@ -160,7 +162,7 @@
         <div class="more">read more &rarr;</div>
       </div>
     </article>
-    <article class="card wide flip">
+    <article class="card">
       <img src="images/chem-e-car/cover.jpg" alt="Chem-E-Car" onerror="this.remove()">
       <div class="body">
         <h3><a href="projects/chem-e-car.html">Chem-E-Car</a></h3>
@@ -170,8 +172,13 @@
         <div class="more">read more &rarr;</div>
       </div>
     </article>
-    <article class="card wide">
-      <img src="images/analytics-server/cover.jpg" alt="Self-hosted analytics server" onerror="this.remove()">
+
+  </div>
+
+  <h2 id="smaller-projects">Smaller projects</h2>
+  <div class="grid">
+
+    <article class="card">
       <div class="body">
         <h3><a href="projects/analytics-server.html">Self-hosted analytics server</a></h3>
         <div class="meta">for SpawnHouses &middot; 2024 to 2025</div>
@@ -180,14 +187,21 @@
         <div class="more">read more &rarr;</div>
       </div>
     </article>
-    <article class="card wide">
-      <img src="images/wiki-search-bot/cover.jpg" alt="AI wiki search bot" onerror="this.remove()">
+    <article class="card">
       <div class="body">
         <h3><a href="projects/wiki-search-bot.html">AI wiki search bot</a></h3>
         <div class="meta">Discord bot &middot; 2023</div>
         <p>In 2023, before this approach was widely used, I built a Discord bot that answers questions using a game wiki I maintain. It runs an embedding search over the wiki to find the sections most relevant to a question, then provides them to ChatGPT as context and posts the answer in Discord.</p>
         <div class="stack">Python / embeddings / OpenAI API / Discord</div>
         <div class="more">read more &rarr;</div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="body">
+        <h3><a href="https://keeganallen9.github.io/recipe-box/">Recipe Box</a></h3>
+        <div class="meta">personal site &middot; <a href="https://keeganallen9.github.io/recipe-box/">live site</a></div>
+        <p>A recipe book where each recipe is a standard card with ingredients, instructions, notes, and tags. I drop in photos, scans, or PDFs, and a local model on my desktop reads each one into a card. I look it over before it is published, and the original photo stays attached. The dish photos are cleaned up with SDXL-Turbo through the GPU gate from my local AI setup.</p>
+        <div class="stack">Python / JavaScript / Ollama / SDXL-Turbo / GitHub Pages</div>
       </div>
     </article>
 
