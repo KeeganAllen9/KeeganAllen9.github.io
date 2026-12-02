@@ -55,6 +55,8 @@
 
   <h2>Receiving side</h2>
   <p>On the receiving end, a second XBee sits on a ground station board that mounts onto a Raspberry Pi. The Pi reads the incoming frames and decodes each CAN message using the car's DBC file, which turns raw bytes into named signals with the correct scaling and units. It then hands the decoded data off to our data processing pipeline, where it ends up in Grafana.</p>
+  <p>The ground station board has an M.2 connector, so the XBee on its carrier board can be swapped for a GPS module or a different XBee when testing. We went well past the connector's rated cycle count while iterating, which made the connection unreliable, and a bit of electrical tape helped keep it seated. A teammate designed the board.</p>
+  <figure class="fig"><a href="../images/fsae-telemetry/ground_station.jpg" target="_blank"><img src="../images/fsae-telemetry/ground_station.jpg" alt="The ground station. The Raspberry Pi is at the bottom with the custom board on its GPIO header, and the XBee carrier plugs into that board's M.2 connector. Power and an Ethernet cable for SSH are attached." loading="lazy"></a><figcaption>The ground station. The Raspberry Pi is at the bottom with the custom board on its GPIO header, and the XBee carrier plugs into that board's M.2 connector. Power and an Ethernet cable for SSH are attached.</figcaption></figure>
 
   <h2>XBee library</h2>
   <p>Both ends use a library I wrote for our shared codebase. It talks to the XBee in API mode, building and parsing frames directly. Each frame starts with a 0x7E delimiter and ends with an XOR checksum, so a frame corrupted over the air can be detected instead of being decoded as bad data.</p>
