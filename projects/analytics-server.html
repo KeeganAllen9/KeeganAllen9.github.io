@@ -44,7 +44,7 @@
 
   <p>This server tracked player engagement with <a href="spawnhouses.html">SpawnHouses</a>. When the mod generated a structure in a player's world, it reported the event to a web API that I hosted on AWS. I took the server down when I changed AWS accounts in mid 2025, and I have not brought it back since.</p>
 
-  <figure class="fig"><a href="../images/analytics-server/counter.png" target="_blank"><img src="../images/analytics-server/counter.png" alt="An older version of the public counter page, which showed how many of each structure had been generated." loading="lazy"></a><figcaption>An older version of the public counter page, which showed how many of each structure had been generated.</figcaption></figure>
+  <figure class="fig"><a href="../images/analytics-server/counter.png" target="_blank"><img src="../images/analytics-server/counter.png" alt="An older version of the public counter page"" loading="lazy"></a><figcaption>An older version of the public counter page, which showed how many of each structure had been generated.</figcaption></figure>
 
   <h2>Stack</h2>
   <p>The API was written in Python using Flask, served through Waitress, with nginx in front. I configured the networking for the entire stack myself, from the AWS infrastructure down to the application.</p>

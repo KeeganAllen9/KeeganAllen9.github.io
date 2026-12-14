@@ -65,7 +65,7 @@
 
   <h2>Simulation</h2>
   <p>Before testing on hardware, I wrote a closed-loop simulation that runs on my computer. It compiles the unmodified firmware against a mocked HAL, and an RC model of the tractive system stands in for the real circuit, so the ADC readings respond to the relays the firmware actually commands. I run it through 18 scenarios, covering a normal charge as well as each way a charge can go wrong, and the firmware currently passes all of them.</p>
-  <figure class="fig"><a href="../images/precharge/sim.png" target="_blank"><img src="../images/precharge/sim.png" alt="A nominal run from the simulation. The tractive voltage stays inside the allowed band around the expected curve, and the main contactor closes once it reaches 95% of the battery voltage." loading="lazy"></a><figcaption>A nominal run from the simulation. The tractive voltage stays inside the allowed band around the expected curve, and the main contactor closes once it reaches 95% of the battery voltage.</figcaption></figure>
+  <figure class="fig"><a href="../images/precharge/sim.png" target="_blank"><img src="../images/precharge/sim.png" alt="A nominal run from the simulation"" loading="lazy"></a><figcaption>A nominal run from the simulation. The tractive voltage stays inside the allowed band around the expected curve, and the main contactor closes once it reaches 95% of the battery voltage.</figcaption></figure>
 
   <h2>Status</h2>
   <p>The firmware and pinout are implemented and pass the simulation, and hardware testing is the next step.</p>

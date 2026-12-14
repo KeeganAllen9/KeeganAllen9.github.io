@@ -49,7 +49,7 @@
 
   <h2>Binary records</h2>
   <p>I changed the logging in our shared codebase to write compact binary records instead. Each record is a length byte, a four-byte timestamp, a four-byte message ID, and up to eight bytes of data. A length above 127 marks a text record, so status messages can still be written into the same file.</p>
-  <figure class="fig"><a href="../images/can-compression/diagram.png" target="_blank"><img src="../images/can-compression/diagram.png" alt="Layout of one binary log record." loading="lazy"></a><figcaption>Layout of one binary log record.</figcaption></figure>
+  <figure class="fig"><a href="../images/can-compression/diagram.png" target="_blank"><img src="../images/can-compression/diagram.png" alt="Layout of one binary log record"" loading="lazy"></a><figcaption>Layout of one binary log record.</figcaption></figure>
   <p>While I was in that code, I also replaced dynamically sized vectors with fixed arrays, so the logger never allocates memory while the car is running.</p>
 
   <h2>Decoding</h2>

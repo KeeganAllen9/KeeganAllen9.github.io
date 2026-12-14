@@ -44,7 +44,7 @@
 
   <p>I lead a team of three writing the software for a set of autonomous timing gates. Gates are placed around the course, and each one detects the car passing through it and reports to a parent unit, which times the run and sends the result to a ground station.</p>
 
-  <figure class="fig"><a href="../images/timing-gates/diagram.png" target="_blank"><img src="../images/timing-gates/diagram.png" alt="Gates report to the parent unit wirelessly, and the parent talks to the ground station over UART." loading="lazy"></a><figcaption>Gates report to the parent unit wirelessly, and the parent talks to the ground station over UART.</figcaption></figure>
+  <figure class="fig"><a href="../images/timing-gates/diagram.png" target="_blank"><img src="../images/timing-gates/diagram.png" alt="Gates report to the parent unit wirelessly"" loading="lazy"></a><figcaption>Gates report to the parent unit wirelessly, and the parent talks to the ground station over UART.</figcaption></figure>
 
   <h2>The system</h2>
   <p>Each gate and the parent run on an ESP32-S3. Gates announce themselves with a heartbeat, and the parent adopts them as they appear. A teammate wrote the initial wireless link between the parent and the gates, and I built most of the run logic and the ground station side on top of it.</p>
